@@ -1,70 +1,167 @@
 import type { Metadata } from "next";
-import BrandPageTemplate, { type BrandPageData } from "@/components/BrandPageTemplate";
+import Link from "next/link";
+import { ArrowRight, CheckCircle } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "F-Armour — Immunity & Protection | Desi Hub",
   description: "F-Armour offers premium immunity and protection formulations to strengthen your body's natural defences through science-backed preventive health solutions.",
 };
 
-const data: BrandPageData = {
-  name: "F-Armour",
-  slug: "f-armour",
-  tagline: "Immunity & Preventive Protection",
-  heroDesc: "Your immune system is your first and most powerful line of defence. F-Armour formulations are engineered to fortify, activate, and sustain immunity at every level.",
-  about: "F-Armour was developed in the aftermath of a global awakening around immunity and preventive health. We recognised that most 'immunity boosters' in the market were either underdosed, poorly formulated, or based on minimal evidence. F-Armour was our answer: a range of genuinely potent, evidence-based immunity and protection formulations.",
-  philosophy: "Immunity is not built in a day — or with a single ingredient. F-Armour formulations address immunity comprehensively: from gut microbiome balance (70% of immunity resides in the gut) to adaptive immune cell support, from antioxidant protection to anti-inflammatory modulation.",
-  gradient: "from-[#3A0A0A] to-[#5A1A1A]",
-  accentColor: "#C45A5A",
-  keyIngredients: [
-    { name: "Beta-Glucan (1,3/1,6)", desc: "The gold standard immune-activating polysaccharide — triggers innate immune response and activates macrophages." },
-    { name: "Vitamin C (Ascorbic Acid)", desc: "Essential for immune cell function, antiviral activity, and collagen synthesis for barrier protection." },
-    { name: "Zinc Gluconate", desc: "Critical for immune cell development, thymus function, and direct antiviral activity." },
-    { name: "Tulsi (Holy Basil) Extract", desc: "Revered Ayurvedic immunomodulator with antiviral, antibacterial, and adaptogenic properties." },
-    { name: "Shilajit (Purified Mumijo)", desc: "Himalayan mineral pitch rich in fulvic acid — enhances absorption of other nutrients and supports mitochondrial function." },
-    { name: "Elderberry (Sambucus nigra)", desc: "One of the most evidence-supported natural antivirals — effective against multiple respiratory viruses." },
-  ],
-  certifications: ["GMP Certified", "Lab Tested", "FSSAI Approved", "Clinical Grade Ingredients"],
-  products: [
-    {
-      name: "Immunity Defence Formula",
-      subtitle: "Comprehensive Multi-Pathway Immune Support",
-      desc: "F-Armour's flagship immunity formula — a comprehensive, multi-pathway immune support supplement that addresses both innate and adaptive immunity. Formulated at clinical doses with pharmaceutical-grade ingredients, this is not a token wellness supplement but a serious daily immunity investment.",
-      ingredients: [
-        "Beta-1,3/1,6-Glucan (500mg)", "Vitamin C Buffered (1500mg)",
-        "Zinc Gluconate (30mg)", "Vitamin D3 (4000 IU)",
-        "Elderberry Extract 10:1 (500mg)", "Tulsi Extract (300mg)",
-        "Echinacea Purpurea Root Extract (250mg)", "Shilajit Purified Extract (200mg)",
-        "Selenium (Selenomethionine) (200mcg)", "Vitamin K2 MK-7 (100mcg)"
-      ],
-      benefits: [
-        "Beta-Glucan activates macrophages and NK cells for enhanced pathogen recognition",
-        "High-dose Vitamin D3 — the immune master regulator",
-        "Zinc and Selenium — essential trace minerals for immune enzyme function",
-        "Elderberry's flavonoids block viral cell entry mechanisms",
-        "Tulsi modulates Th1/Th2 balance for appropriate immune response",
-        "Shilajit enhances energy production in immune cells (mitochondrial support)",
-        "Addresses all arms of immunity — innate, adaptive, barrier, and microbiome",
-      ],
-      usage: "Take 2 capsules daily with a meal containing dietary fat (Vitamins D3 and K2 are fat-soluble). For acute exposure or at illness onset, take 3 capsules daily for a maximum of 7 days. Best taken in the morning to align with circadian immune function.",
-      nutrition: [
-        { label: "Beta-1,3/1,6-Glucan", value: "500mg" },
-        { label: "Vitamin C", value: "1500mg" },
-        { label: "Vitamin D3", value: "4000 IU" },
-        { label: "Zinc", value: "30mg" },
-        { label: "Elderberry Extract", value: "500mg" },
-        { label: "Selenium", value: "200mcg" },
-      ],
-      certifications: ["GMP", "Lab Tested", "FSSAI", "Clinical Grade"],
-      faqs: [
-        { q: "What is Beta-Glucan and why is it the key ingredient?", a: "Beta-1,3/1,6-Glucan is a polysaccharide from yeast cell walls that is one of the most thoroughly studied immunomodulators. Unlike immune 'boosters' that nonspecifically stimulate immunity (risking autoimmune flares), Beta-Glucan primes innate immune cells to respond faster and more accurately to genuine threats." },
-        { q: "Is 4000 IU of Vitamin D safe?", a: "For most Indian adults, the upper tolerable intake of Vitamin D3 is 4000 IU/day, and many authorities recommend higher. Given India's paradoxical Vitamin D deficiency problem (despite abundant sunshine), supplementation at this level is often appropriate. Periodic blood testing of 25(OH)D levels is advisable for long-term users." },
-        { q: "Can I take it alongside an autoimmune condition?", a: "Those with autoimmune conditions (Lupus, Multiple Sclerosis, Rheumatoid Arthritis, Hashimoto's) should consult a rheumatologist or immunologist before using immune-modulating supplements. While our formula is immunomodulating rather than simply stimulating, medical supervision is advised." },
-        { q: "When is the best time to start taking it?", a: "There is no wrong time. For optimal benefits, begin at least 4–6 weeks before high-risk seasons (monsoon, winter) or travel to allow baseline immune priming." },
-      ],
-    },
-  ],
-};
+const allBrands = [
+  { name: "BE Nutrition", slug: "be-nutrition" },
+  { name: "DA Maulik Organics", slug: "damaulik-organic" },
+  { name: "DaRiv9", slug: "dariv9" },
+  { name: "Energie9 Pro", slug: "energie9-pro" },
+  { name: "F-Armour", slug: "f-armour" },
+  { name: "Herbs & Hills", slug: "herbs-hills" },
+  { name: "Riv9", slug: "riv9" },
+  { name: "Rootin", slug: "rootin" },
+  { name: "Sages & Seas", slug: "sages-seas" },
+];
+
+const accentColor = "#C45A5A";
+const SLUG = "f-armour";
 
 export default function FArmourPage() {
-  return <BrandPageTemplate data={data} />;
+  return (
+    <div className="pt-20">
+
+      {/* ── Brand Hero ── */}
+      <section className="relative py-24 bg-gradient-to-br from-[#3A0A0A] to-[#5A1A1A] overflow-hidden">
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-white/5 rounded-full blur-3xl" />
+          <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-black/10 rounded-full blur-3xl" />
+        </div>
+        <div className="container-luxury relative z-10">
+          <Link href="/brands" className="inline-flex items-center gap-2 text-white/60 text-sm mb-8 hover:text-white transition-colors">
+            ← All Brands
+          </Link>
+          <div className="max-w-3xl">
+            <div className="flex items-center gap-3 mb-4">
+              <span className="h-px w-12" style={{ background: accentColor }} />
+              <span className="text-xs tracking-[0.3em] uppercase font-medium" style={{ color: accentColor }}>
+                Immunity &amp; Preventive Protection
+              </span>
+            </div>
+            <h1 className="text-5xl md:text-6xl font-bold text-white mb-6" style={{ fontFamily: "var(--font-playfair)" }}>
+              F-Armour
+            </h1>
+            <p className="text-white/75 text-xl leading-relaxed mb-8">
+              Your immune system is your first and most powerful line of defence. F-Armour formulations are engineered to fortify, activate, and sustain immunity at every level.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              {["GMP Certified", "Lab Tested", "FSSAI Approved", "Clinical Grade Ingredients"].map((cert) => (
+                <span key={cert} className="px-4 py-2 rounded-full border border-white/30 text-white/80 text-sm">{cert}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── About the Brand ── */}
+      <section className="section-padding bg-white">
+        <div className="container-luxury">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div>
+              <div className="flex items-center gap-3 mb-4">
+                <span className="h-px w-12 block" style={{ background: accentColor }} />
+                <span className="text-xs tracking-[0.3em] uppercase font-medium" style={{ color: accentColor }}>The Brand</span>
+              </div>
+              <h2 className="text-4xl font-bold text-[#1A3A2A] mb-6" style={{ fontFamily: "var(--font-playfair)" }}>About F-Armour</h2>
+              <p className="text-[#6A6A6A] leading-relaxed mb-6">
+                F-Armour was developed in the aftermath of a global awakening around immunity and preventive health. We recognised that most &apos;immunity boosters&apos; in the market were either underdosed, poorly formulated, or based on minimal evidence. F-Armour was our answer: a range of genuinely potent, evidence-based immunity and protection formulations.
+              </p>
+              <p className="text-[#6A6A6A] leading-relaxed">
+                Immunity is not built in a day — or with a single ingredient. F-Armour formulations address immunity comprehensively: from gut microbiome balance (70% of immunity resides in the gut) to adaptive immune cell support, from antioxidant protection to anti-inflammatory modulation.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="sm:col-span-2 text-xs tracking-[0.2em] uppercase font-medium mb-2" style={{ color: accentColor }}>Key Ingredients</div>
+              {[
+                { name: "Beta-Glucan (1,3/1,6)", desc: "The gold standard immune-activating polysaccharide — triggers innate immune response and activates macrophages." },
+                { name: "Vitamin C (Ascorbic Acid)", desc: "Essential for immune cell function, antiviral activity, and collagen synthesis for barrier protection." },
+                { name: "Zinc Gluconate", desc: "Critical for immune cell development, thymus function, and direct antiviral activity." },
+                { name: "Tulsi (Holy Basil) Extract", desc: "Revered Ayurvedic immunomodulator with antiviral, antibacterial, and adaptogenic properties." },
+                { name: "Shilajit (Purified Mumijo)", desc: "Himalayan mineral pitch rich in fulvic acid — enhances absorption of other nutrients and supports mitochondrial function." },
+                { name: "Elderberry (Sambucus nigra)", desc: "One of the most evidence-supported natural antivirals — effective against multiple respiratory viruses." },
+              ].map(({ name, desc }) => (
+                <div key={name} className="p-4 rounded-xl bg-[#FAF8F3] border border-[#E8E4DC]">
+                  <h4 className="font-bold text-[#1A3A2A] text-sm mb-1">{name}</h4>
+                  <p className="text-[#6A6A6A] text-xs leading-relaxed">{desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Product Listing ── */}
+      <section className="section-padding bg-[#FAF8F3]" id="products">
+        <div className="container-luxury">
+          <div className="mb-10">
+            <div className="flex items-center gap-3 mb-2">
+              <span className="h-px w-10 block" style={{ background: accentColor }} />
+              <span className="text-xs tracking-[0.3em] uppercase font-medium" style={{ color: accentColor }}>Product Range</span>
+            </div>
+            <h2 className="text-3xl font-bold text-[#1A3A2A]" style={{ fontFamily: "var(--font-playfair)" }}>F-Armour Products</h2>
+          </div>
+          <div className="flex gap-8 items-start">
+            <aside className="hidden lg:block w-56 flex-shrink-0">
+              <div className="bg-white rounded-2xl border border-[#E8E4DC] overflow-hidden">
+                <div className="px-5 py-4 border-b border-[#E8E4DC]">
+                  <p className="text-xs tracking-[0.2em] uppercase font-semibold text-[#1A3A2A]">Category</p>
+                </div>
+                <ul className="py-2">
+                  {allBrands.map((brand) => {
+                    const isActive = brand.slug === SLUG;
+                    return (
+                      <li key={brand.slug}>
+                        <Link href={`/brands/${brand.slug}`} className={`block px-5 py-2.5 text-sm transition-colors ${isActive ? "font-semibold text-[#C9A84C] bg-[#FAF8F3]" : "text-[#4A4A4A] hover:text-[#1A3A2A] hover:bg-[#FAF8F3]"}`}>
+                          {isActive && <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#C9A84C] mr-2 mb-0.5 align-middle" />}
+                          {brand.name}
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            </aside>
+            <div className="flex-1 min-w-0">
+              <div className="lg:hidden mb-6 flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+                {allBrands.map((brand) => {
+                  const isActive = brand.slug === SLUG;
+                  return (
+                    <Link key={brand.slug} href={`/brands/${brand.slug}`} className={`flex-shrink-0 px-4 py-2 rounded-full text-sm border transition-colors ${isActive ? "bg-[#C9A84C] border-[#C9A84C] text-white font-semibold" : "border-[#E8E4DC] text-[#4A4A4A] hover:border-[#C9A84C] hover:text-[#1A3A2A]"}`}>
+                      {brand.name}
+                    </Link>
+                  );
+                })}
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-5 min-h-[280px]" />
+              <div className="flex flex-col items-center justify-center py-20 text-center">
+                <div className="w-16 h-16 rounded-2xl flex items-center justify-center mb-4" style={{ background: `${accentColor}18` }}>
+                  <CheckCircle size={28} style={{ color: accentColor }} />
+                </div>
+                <p className="text-[#1A3A2A] font-semibold text-lg mb-1">Products Coming Soon</p>
+                <p className="text-[#6A6A6A] text-sm max-w-xs">Our full F-Armour range will be listed here shortly. Check back soon.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── CTA ── */}
+      <section className="py-20 bg-[#1A3A2A]">
+        <div className="container-luxury text-center">
+          <h2 className="text-4xl font-bold text-white mb-4" style={{ fontFamily: "var(--font-playfair)" }}>Explore More Desi Hub Brands</h2>
+          <p className="text-white/70 mb-8 max-w-xl mx-auto">F-Armour is one of nine purpose-built brands in the Desi Hub wellness ecosystem.</p>
+          <Link href="/brands" className="inline-flex items-center gap-2 px-8 py-4 bg-[#C9A84C] text-white font-medium rounded-full hover:bg-[#A8893C] transition-colors group">
+            View All Brands
+            <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+          </Link>
+        </div>
+      </section>
+
+    </div>
+  );
 }

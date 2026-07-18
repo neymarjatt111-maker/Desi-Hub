@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   Star, ShoppingCart, Zap, Heart, Shield, Truck, RotateCcw,
   ChevronRight, Check, Plus, Minus, ChevronDown, ChevronUp,
@@ -119,16 +120,30 @@ export default function ProductDetailClient({ product }: { product: Product }) {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
           {/* Left — product visual */}
           <div className="space-y-4">
-            <div className="aspect-square bg-gradient-to-br from-[#FAF8F3] to-[#EDE9E0] rounded-3xl flex items-center justify-center text-[120px] relative overflow-hidden border border-[#E8E4DC]">
-              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(201,168,76,0.12),transparent_65%)]" />
-              <span className="relative z-10 select-none drop-shadow-md">{product.emoji}</span>
+            <div className="aspect-square bg-white rounded-3xl flex items-center justify-center relative overflow-hidden border border-[#E8E4DC] shadow-sm">
+              {product.imageUrl ? (
+                <Image
+                  src={product.imageUrl}
+                  alt={product.name}
+                  fill
+                  className="object-contain p-8"
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  priority
+                />
+              ) : (
+                <>
+                  <div className="absolute inset-0 bg-gradient-to-br from-[#FAF8F3] to-[#EDE9E0]" />
+                  <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(201,168,76,0.12),transparent_65%)]" />
+                  <span className="relative z-10 text-[120px] select-none drop-shadow-md">{product.emoji}</span>
+                </>
+              )}
               {product.badge && (
-                <div className="absolute top-5 left-5 px-3 py-1.5 rounded-full bg-[#1A3A2A] text-[#C9A84C] text-xs font-bold">
+                <div className="absolute top-5 left-5 px-3 py-1.5 rounded-full bg-[#1A3A2A] text-[#C9A84C] text-xs font-bold z-10">
                   {product.badge}
                 </div>
               )}
               {discount > 0 && (
-                <div className="absolute top-5 right-5 px-3 py-1.5 rounded-full bg-[#C9A84C] text-white text-xs font-bold">
+                <div className="absolute top-5 right-5 px-3 py-1.5 rounded-full bg-[#C9A84C] text-white text-xs font-bold z-10">
                   -{discount}%
                 </div>
               )}

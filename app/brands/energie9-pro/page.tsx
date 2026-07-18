@@ -1,107 +1,167 @@
 import type { Metadata } from "next";
-import BrandPageTemplate, { type BrandPageData } from "@/components/BrandPageTemplate";
+import Link from "next/link";
+import { ArrowRight, CheckCircle } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Energie9 Pro — Performance & Recovery Nutrition | Desi Hub",
   description: "Elite performance nutrition from Energie9 Pro — Essential Amino Acids, electrolytes, and recovery formulas engineered for athletes and serious fitness enthusiasts.",
 };
 
-const data: BrandPageData = {
-  name: "Energie9 Pro",
-  slug: "energie9-pro",
-  tagline: "Performance & Recovery Nutrition",
-  heroDesc: "Precision nutrition engineered for the athlete's edge. Energie9 Pro formulations are built on sports science research, validated at clinically relevant doses, and free from every banned substance.",
-  about: "Energie9 Pro was developed in response to the Indian performance nutrition market's reliance on imported products with inconsistent quality and dubious ingredient sourcing. We set out to build a domestic performance nutrition brand that could stand up to international quality standards while being optimised for the Indian athlete's physiology and climate.",
-  philosophy: "Performance nutrition only works when every milligram of every ingredient is exactly as declared. Energie9 Pro's commitment to label accuracy is absolute — what we print on the label is what's in the product, verified by independent laboratory analysis, every single batch.",
-  gradient: "from-[#0A1A2A] to-[#1A2A4A]",
-  accentColor: "#5A8AA8",
-  keyIngredients: [
-    { name: "L-Leucine", desc: "mTOR-activating branched-chain amino acid — the primary trigger for muscle protein synthesis." },
-    { name: "L-Isoleucine", desc: "BCAA with glucose uptake and energy production roles — critical for endurance performance." },
-    { name: "L-Valine", desc: "Third BCAA — supports nitrogen balance, glycogen synthesis, and muscle tissue repair." },
-    { name: "L-Lysine HCl", desc: "Essential amino acid critical for collagen synthesis, carnitine production, and immune function." },
-    { name: "L-Glutamine", desc: "Conditionally essential under exercise stress — supports gut integrity, immune function, and recovery." },
-    { name: "Electrolyte Complex", desc: "Sodium, Potassium, Magnesium, and Chloride in scientifically calibrated ratios for optimal hydration." },
-  ],
-  certifications: ["GMP Certified", "Lab Tested", "No Banned Substances", "Informed Sport", "FSSAI"],
-  products: [
-    {
-      name: "Essential Amino Acids (EAA)",
-      subtitle: "Complete EAA Formula with BCAAs & Hydration Matrix",
-      desc: "A comprehensive EAA formula delivering all 9 essential amino acids in efficacious doses — not just the BCAAs most EAA supplements over-emphasise. Combined with a hydration matrix of electrolytes and a light carbohydrate source for intra-workout fuel, this is a complete peri-workout nutrition solution.",
-      ingredients: [
-        "L-Leucine (4000mg)", "L-Isoleucine (2000mg)", "L-Valine (2000mg)",
-        "L-Lysine HCl (1000mg)", "L-Threonine (900mg)", "L-Phenylalanine (500mg)",
-        "L-Methionine (300mg)", "L-Histidine (300mg)", "L-Tryptophan (200mg)",
-        "L-Glutamine (3000mg)", "Sodium (400mg)", "Potassium (200mg)",
-        "Magnesium Citrate (100mg)", "Coconut Water Powder", "Citric Acid", "Natural Flavouring"
-      ],
-      benefits: [
-        "Triggers muscle protein synthesis (Leucine: 4g threshold met)",
-        "Prevents muscle protein breakdown during training",
-        "Electrolyte matrix maintains performance and prevents cramping",
-        "L-Glutamine supports gut integrity under exercise stress",
-        "Rapidly absorbed — ideal for intra-workout use",
-        "Supports recovery and reduces DOMS (delayed onset muscle soreness)",
-        "Zero banned substances — safe for competitive athletes",
-      ],
-      usage: "Mix 1 scoop (23g) in 400–500ml cold water. Sip throughout your workout (intra-workout) or consume within 30 minutes after training. For endurance events over 60 minutes, use during activity. For recreational users, post-workout use on rest days also supports recovery.",
-      nutrition: [
-        { label: "Calories", value: "40 kcal" },
-        { label: "Total EAAs", value: "11.2g" },
-        { label: "Total BCAAs", value: "8g" },
-        { label: "L-Leucine", value: "4g" },
-        { label: "L-Glutamine", value: "3g" },
-        { label: "Sodium", value: "400mg" },
-        { label: "Potassium", value: "200mg" },
-        { label: "Magnesium", value: "100mg" },
-      ],
-      certifications: ["GMP", "Lab Tested", "No Banned Substances", "Informed Sport", "FSSAI"],
-      faqs: [
-        { q: "What makes this different from a regular BCAA supplement?", a: "BCAAs only contain 3 amino acids. EAAs contain all 9 essential amino acids that the body cannot produce — making EAAs far superior for stimulating muscle protein synthesis. Our formula also includes L-Glutamine and an electrolyte matrix, making it a complete training supplement." },
-        { q: "Can I use it on rest days?", a: "Yes — consuming EAAs on rest days supports ongoing muscle protein synthesis and recovery. Take 1 scoop between meals or post any light activity." },
-        { q: "Is it tested for banned substances?", a: "Every batch is tested at independent NABL-accredited laboratories for banned substances per WADA/NADA protocols. Certificates of Analysis are available upon request." },
-        { q: "What flavours are available?", a: "Currently available in Raw Lemon, Watermelon Frost, and Blue Raspberry. A Tropical Mango variant is in development." },
-      ],
-    },
-    {
-      name: "Hydration & Electrolyte Formula",
-      subtitle: "Advanced Sports Hydration Mix",
-      desc: "Precision hydration formulated for Indian athletes facing high-heat, high-sweat training conditions. Goes beyond simple sodium-potassium replacement to deliver a full electrolyte spectrum including Magnesium, Chloride, and trace minerals, with fast-absorbing carbohydrates for sustained energy during prolonged activity.",
-      ingredients: [
-        "Sodium Chloride", "Potassium Citrate", "Magnesium Citrate",
-        "Calcium Lactate", "Chloride (from Salts)", "Dextrose Monohydrate",
-        "Sucrose (Cane Sugar)", "Coconut Water Powder",
-        "Citric Acid", "Natural Lemon Flavour", "Stevia Extract"
-      ],
-      benefits: [
-        "Replaces electrolytes lost through sweat in correct physiological ratios",
-        "Dual-carbohydrate formula (glucose + sucrose) for sustained energy",
-        "Prevents hyponatraemia in endurance athletes",
-        "Reduces muscle cramps during and after exercise",
-        "Supports rapid rehydration in hot weather conditions",
-        "Coconut water minerals for a natural electrolyte base",
-      ],
-      usage: "Mix 1 sachet (18g) in 500ml water. For training under 60 minutes, 1 sachet is sufficient. For activity over 60 minutes, use 1 sachet every hour. In extreme heat or high-intensity sport, begin hydrating 30 minutes before activity.",
-      nutrition: [
-        { label: "Calories", value: "60 kcal" },
-        { label: "Carbohydrates", value: "14g" },
-        { label: "Sodium", value: "500mg" },
-        { label: "Potassium", value: "250mg" },
-        { label: "Magnesium", value: "80mg" },
-        { label: "Calcium", value: "100mg" },
-      ],
-      certifications: ["GMP", "Lab Tested", "FSSAI", "No Banned Substances"],
-      faqs: [
-        { q: "Is it suitable for non-athletes?", a: "Absolutely — the Hydration Formula is excellent for anyone in hot weather, after illness (diarrhoea, vomiting), during travel, or simply for daily hydration support. It is far superior to commercial sports drinks with excessive sugar." },
-        { q: "How is it different from ORS (Oral Rehydration Solution)?", a: "ORS is designed for medical rehydration. Our formula is calibrated for athletic performance — higher sodium for sweat loss replacement, dual-carbohydrate system for energy, and a full electrolyte spectrum rather than just sodium-glucose-potassium." },
-        { q: "Can children use it?", a: "For children under 12, consult a paediatrician. For adolescent athletes (13+), the formula is safe at half the adult dose." },
-        { q: "Does it contain any allergens?", a: "Our Hydration Formula is free from the 14 major allergens. It is produced in a facility that handles milk, soy, and wheat — always check batch documentation if you have severe allergies." },
-      ],
-    },
-  ],
-};
+const allBrands = [
+  { name: "BE Nutrition", slug: "be-nutrition" },
+  { name: "DA Maulik Organics", slug: "damaulik-organic" },
+  { name: "DaRiv9", slug: "dariv9" },
+  { name: "Energie9 Pro", slug: "energie9-pro" },
+  { name: "F-Armour", slug: "f-armour" },
+  { name: "Herbs & Hills", slug: "herbs-hills" },
+  { name: "Riv9", slug: "riv9" },
+  { name: "Rootin", slug: "rootin" },
+  { name: "Sages & Seas", slug: "sages-seas" },
+];
+
+const accentColor = "#5A8AA8";
+const SLUG = "energie9-pro";
 
 export default function Energie9ProPage() {
-  return <BrandPageTemplate data={data} />;
+  return (
+    <div className="pt-20">
+
+      {/* ── Brand Hero ── */}
+      <section className="relative py-24 bg-gradient-to-br from-[#0A1A2A] to-[#1A2A4A] overflow-hidden">
+        <div className="absolute inset-0 pointer-events-none">
+          <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-white/5 rounded-full blur-3xl" />
+          <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-black/10 rounded-full blur-3xl" />
+        </div>
+        <div className="container-luxury relative z-10">
+          <Link href="/brands" className="inline-flex items-center gap-2 text-white/60 text-sm mb-8 hover:text-white transition-colors">
+            ← All Brands
+          </Link>
+          <div className="max-w-3xl">
+            <div className="flex items-center gap-3 mb-4">
+              <span className="h-px w-12" style={{ background: accentColor }} />
+              <span className="text-xs tracking-[0.3em] uppercase font-medium" style={{ color: accentColor }}>
+                Performance &amp; Recovery Nutrition
+              </span>
+            </div>
+            <h1 className="text-5xl md:text-6xl font-bold text-white mb-6" style={{ fontFamily: "var(--font-playfair)" }}>
+              Energie9 Pro
+            </h1>
+            <p className="text-white/75 text-xl leading-relaxed mb-8">
+              Precision nutrition engineered for the athlete&apos;s edge. Energie9 Pro formulations are built on sports science research, validated at clinically relevant doses, and free from every banned substance.
+            </p>
+            <div className="flex flex-wrap gap-3">
+              {["GMP Certified", "Lab Tested", "No Banned Substances", "Informed Sport", "FSSAI"].map((cert) => (
+                <span key={cert} className="px-4 py-2 rounded-full border border-white/30 text-white/80 text-sm">{cert}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── About the Brand ── */}
+      <section className="section-padding bg-white">
+        <div className="container-luxury">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div>
+              <div className="flex items-center gap-3 mb-4">
+                <span className="h-px w-12 block" style={{ background: accentColor }} />
+                <span className="text-xs tracking-[0.3em] uppercase font-medium" style={{ color: accentColor }}>The Brand</span>
+              </div>
+              <h2 className="text-4xl font-bold text-[#1A3A2A] mb-6" style={{ fontFamily: "var(--font-playfair)" }}>About Energie9 Pro</h2>
+              <p className="text-[#6A6A6A] leading-relaxed mb-6">
+                Energie9 Pro was developed in response to the Indian performance nutrition market&apos;s reliance on imported products with inconsistent quality and dubious ingredient sourcing. We set out to build a domestic performance nutrition brand that could stand up to international quality standards while being optimised for the Indian athlete&apos;s physiology and climate.
+              </p>
+              <p className="text-[#6A6A6A] leading-relaxed">
+                Performance nutrition only works when every milligram of every ingredient is exactly as declared. Energie9 Pro&apos;s commitment to label accuracy is absolute — what we print on the label is what&apos;s in the product, verified by independent laboratory analysis, every single batch.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="sm:col-span-2 text-xs tracking-[0.2em] uppercase font-medium mb-2" style={{ color: accentColor }}>Key Ingredients</div>
+              {[
+                { name: "L-Leucine", desc: "mTOR-activating branched-chain amino acid — the primary trigger for muscle protein synthesis." },
+                { name: "L-Isoleucine", desc: "BCAA with glucose uptake and energy production roles — critical for endurance performance." },
+                { name: "L-Valine", desc: "Third BCAA — supports nitrogen balance, glycogen synthesis, and muscle tissue repair." },
+                { name: "L-Lysine HCl", desc: "Essential amino acid critical for collagen synthesis, carnitine production, and immune function." },
+                { name: "L-Glutamine", desc: "Conditionally essential under exercise stress — supports gut integrity, immune function, and recovery." },
+                { name: "Electrolyte Complex", desc: "Sodium, Potassium, Magnesium, and Chloride in scientifically calibrated ratios for optimal hydration." },
+              ].map(({ name, desc }) => (
+                <div key={name} className="p-4 rounded-xl bg-[#FAF8F3] border border-[#E8E4DC]">
+                  <h4 className="font-bold text-[#1A3A2A] text-sm mb-1">{name}</h4>
+                  <p className="text-[#6A6A6A] text-xs leading-relaxed">{desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Product Listing ── */}
+      <section className="section-padding bg-[#FAF8F3]" id="products">
+        <div className="container-luxury">
+          <div className="mb-10">
+            <div className="flex items-center gap-3 mb-2">
+              <span className="h-px w-10 block" style={{ background: accentColor }} />
+              <span className="text-xs tracking-[0.3em] uppercase font-medium" style={{ color: accentColor }}>Product Range</span>
+            </div>
+            <h2 className="text-3xl font-bold text-[#1A3A2A]" style={{ fontFamily: "var(--font-playfair)" }}>Energie9 Pro Products</h2>
+          </div>
+          <div className="flex gap-8 items-start">
+            <aside className="hidden lg:block w-56 flex-shrink-0">
+              <div className="bg-white rounded-2xl border border-[#E8E4DC] overflow-hidden">
+                <div className="px-5 py-4 border-b border-[#E8E4DC]">
+                  <p className="text-xs tracking-[0.2em] uppercase font-semibold text-[#1A3A2A]">Category</p>
+                </div>
+                <ul className="py-2">
+                  {allBrands.map((brand) => {
+                    const isActive = brand.slug === SLUG;
+                    return (
+                      <li key={brand.slug}>
+                        <Link href={`/brands/${brand.slug}`} className={`block px-5 py-2.5 text-sm transition-colors ${isActive ? "font-semibold text-[#C9A84C] bg-[#FAF8F3]" : "text-[#4A4A4A] hover:text-[#1A3A2A] hover:bg-[#FAF8F3]"}`}>
+                          {isActive && <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#C9A84C] mr-2 mb-0.5 align-middle" />}
+                          {brand.name}
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            </aside>
+            <div className="flex-1 min-w-0">
+              <div className="lg:hidden mb-6 flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+                {allBrands.map((brand) => {
+                  const isActive = brand.slug === SLUG;
+                  return (
+                    <Link key={brand.slug} href={`/brands/${brand.slug}`} className={`flex-shrink-0 px-4 py-2 rounded-full text-sm border transition-colors ${isActive ? "bg-[#C9A84C] border-[#C9A84C] text-white font-semibold" : "border-[#E8E4DC] text-[#4A4A4A] hover:border-[#C9A84C] hover:text-[#1A3A2A]"}`}>
+                      {brand.name}
+                    </Link>
+                  );
+                })}
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-5 min-h-[280px]" />
+              <div className="flex flex-col items-center justify-center py-20 text-center">
+                <div className="w-16 h-16 rounded-2xl flex items-center justify-center mb-4" style={{ background: `${accentColor}18` }}>
+                  <CheckCircle size={28} style={{ color: accentColor }} />
+                </div>
+                <p className="text-[#1A3A2A] font-semibold text-lg mb-1">Products Coming Soon</p>
+                <p className="text-[#6A6A6A] text-sm max-w-xs">Our full Energie9 Pro range will be listed here shortly. Check back soon.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── CTA ── */}
+      <section className="py-20 bg-[#1A3A2A]">
+        <div className="container-luxury text-center">
+          <h2 className="text-4xl font-bold text-white mb-4" style={{ fontFamily: "var(--font-playfair)" }}>Explore More Desi Hub Brands</h2>
+          <p className="text-white/70 mb-8 max-w-xl mx-auto">Energie9 Pro is one of nine purpose-built brands in the Desi Hub wellness ecosystem.</p>
+          <Link href="/brands" className="inline-flex items-center gap-2 px-8 py-4 bg-[#C9A84C] text-white font-medium rounded-full hover:bg-[#A8893C] transition-colors group">
+            View All Brands
+            <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+          </Link>
+        </div>
+      </section>
+
+    </div>
+  );
 }

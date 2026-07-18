@@ -11,6 +11,7 @@ export interface Product {
   reviewCount: number;
   stock: number;
   emoji: string;
+  imageUrl?: string;
   variant: string;
   description: string;
   benefits: string[];

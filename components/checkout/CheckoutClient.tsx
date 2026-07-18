@@ -80,7 +80,7 @@ export default function CheckoutClient() {
     if (hydrated && contextItems.length > 0) {
       setCart(
         contextItems.map((item) => ({
-          id: item.productId,
+          id: Number(item.productId),
           name: item.name,
           brand: item.brand,
           variant: item.variant || "—",

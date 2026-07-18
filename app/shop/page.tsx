@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Search, Star, Heart, ArrowRight, Leaf, X, Zap, ShoppingBag, ChevronDown } from "lucide-react";
 import { products, categories } from "@/lib/store/products";
@@ -87,14 +88,26 @@ function ProductCard({ product }: { product: Product }) {
       {/* Image area */}
       <Link href={`/products/${product.slug}`} className="block relative flex-shrink-0">
         <div className="relative h-56 bg-gradient-to-br from-[#FAF8F3] via-[#F5F1E8] to-[#EDE9E0] flex items-center justify-center overflow-hidden">
-          {/* Decorative rings */}
-          <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-            <div className="w-40 h-40 rounded-full border border-[#E8E4DC]/60 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-            <div className="absolute w-28 h-28 rounded-full border border-[#C9A84C]/10 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
-          </div>
-          <span className="text-8xl transition-transform duration-500 group-hover:scale-110 select-none relative z-10 drop-shadow-sm">
-            {product.emoji}
-          </span>
+          {/* Decorative rings (only for emoji products) */}
+          {!product.imageUrl && (
+            <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <div className="w-40 h-40 rounded-full border border-[#E8E4DC]/60 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <div className="absolute w-28 h-28 rounded-full border border-[#C9A84C]/10 opacity-0 group-hover:opacity-100 transition-opacity duration-700" />
+            </div>
+          )}
+          {product.imageUrl ? (
+            <Image
+              src={product.imageUrl}
+              alt={product.name}
+              fill
+              className="object-contain p-4 transition-transform duration-500 group-hover:scale-105"
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+            />
+          ) : (
+            <span className="text-8xl transition-transform duration-500 group-hover:scale-110 select-none relative z-10 drop-shadow-sm">
+              {product.emoji}
+            </span>
+          )}
 
           {/* Top badges */}
           <div className="absolute top-3.5 left-3.5 flex flex-col gap-1.5 z-10">
