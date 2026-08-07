@@ -191,7 +191,38 @@ export default function CheckoutClient() {
         setPaymentError("Please select a wallet to continue"); return;
       }
       setLoading(true);
-      setTimeout(() => { setLoading(false); setStep(3); clearCart(); }, 2400);
+      setTimeout(() => {
+        const itemsList = cart
+          .map(i => `• ${i.name} (${i.variant}) × ${i.qty} — ₹${(i.price * i.qty).toLocaleString("en-IN")}`)
+          .join("\n");
+        const lines = [
+          `🛒 *New Order — Desi Hub*`,
+          `Order ID: ${orderNumber}`,
+          ``,
+          `👤 *Customer Details*`,
+          `Name: ${form.name}`,
+          `Phone: +91 ${form.phone}`,
+          `Email: ${form.email}`,
+          ``,
+          `📦 *Items Ordered*`,
+          itemsList,
+          ``,
+          `💰 *Order Summary*`,
+          `Subtotal: ₹${subtotal.toLocaleString("en-IN")}`,
+          `Shipping: ${shipping === 0 ? "FREE" : `₹${shipping}`}`,
+          `GST (5%): ₹${tax.toLocaleString("en-IN")}`,
+          ...(discountApplied ? [`Discount (WELLNESS10): −₹${discount.toLocaleString("en-IN")}`] : []),
+          `*Total: ₹${total.toLocaleString("en-IN")}*`,
+          ``,
+          `📍 *Delivery Address*`,
+          `${form.address}, ${form.city}, ${form.state} − ${form.postal}`,
+        ];
+        const waUrl = `https://wa.me/919888999110?text=${encodeURIComponent(lines.join("\n"))}`;
+        window.open(waUrl, "_blank");
+        setLoading(false);
+        setStep(3);
+        clearCart();
+      }, 1500);
     }
   };
 
@@ -837,7 +868,7 @@ export default function CheckoutClient() {
 
   // ─── CTA label ─────────────────────────────────────────────────────────────
 
-  const ctaText = step === 0 ? "Proceed to Shipping" : step === 1 ? "Continue to Payment" : "Place Order Securely";
+  const ctaText = step === 0 ? "Proceed to Shipping" : step === 1 ? "Continue to Payment" : "Place Order via WhatsApp";
 
   // ─── Main render ───────────────────────────────────────────────────────────
 
@@ -952,7 +983,7 @@ export default function CheckoutClient() {
                       <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                       <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
                     </svg>
-                    Processing Payment…
+                    Opening WhatsApp…
                   </>
                 ) : (
                   <>
