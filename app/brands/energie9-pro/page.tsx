@@ -21,7 +21,7 @@ const allBrands = [
 ];
 
 const epProducts = [
-  { slug: "ep-creatine-monohydrate-unflavoured", image: "/products/ep-creatine-unflavoured.png",        name: "Creatine Monohydrate — Unflavoured",           price: "Rs. 799" },
+  { slug: "ep-creatine-monohydrate-unflavoured", image: "/products/ep-creatine-mono-v2.png",        name: "Creatine Monohydrate — Unflavoured",           price: "Rs. 799" },
   { slug: "ep-eaa-blueberry",                    image: "/products/ep-eaa-blueberry.png",               name: "EAA — Blueberry Flavour",                     price: "Rs. 1,299" },
   { slug: "ep-gainer-chocolate-1kg",             image: "/products/ep-gainer-chocolate-1kg.png",        name: "Energie Pro Gainer — Chocolate — 1 kg",       price: "Rs. 1,299" },
   { slug: "ep-gainer-chocolate-3kg",             image: "/products/ep-gainer-chocolate-3kg.png",        name: "Energie Pro Gainer — Chocolate — 3 kg",       price: "Rs. 2,999" },

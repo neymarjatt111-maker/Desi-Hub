@@ -579,7 +579,7 @@ export const products: Product[] = [
     stock: 50,
     emoji: "⚡",
     variant: "Unflavoured",
-    imageUrl: "/products/ep-creatine-unflavoured.png",
+    imageUrl: "/products/ep-creatine-mono-v2.png",
     description: "Product details coming soon.",
     benefits: [],
     specs: [],
