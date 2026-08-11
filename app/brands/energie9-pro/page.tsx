@@ -21,22 +21,22 @@ const allBrands = [
 ];
 
 const epProducts = [
-  { slug: "ep-creatine-monohydrate-unflavoured", image: "/products/ep-creatine-mono-v2.png",        name: "Creatine Monohydrate — Unflavoured",           price: "Rs. 799" },
-  { slug: "ep-eaa-blueberry",                    image: "/products/ep-eaa-blueberry.png",               name: "EAA — Blueberry Flavour",                     price: "Rs. 1,299" },
-  { slug: "ep-gainer-chocolate-1kg",             image: "/products/ep-gainer-chocolate-1kg.png",        name: "Energie Pro Gainer — Chocolate — 1 kg",       price: "Rs. 1,299" },
-  { slug: "ep-gainer-chocolate-3kg",             image: "/products/ep-gainer-chocolate-3kg.png",        name: "Energie Pro Gainer — Chocolate — 3 kg",       price: "Rs. 2,999" },
-  { slug: "ep-gainer-kulfi-1kg",                 image: "/products/ep-gainer-kulfi-1kg.png",            name: "Energie Pro Gainer — Kulfi — 1 kg",           price: "Rs. 1,299" },
-  { slug: "ep-gainer-kulfi-3kg",                 image: "/products/ep-gainer-kulfi-3kg.png",            name: "Energie Pro Gainer — Kulfi — 3 kg",           price: "Rs. 2,999" },
-  { slug: "ep-true-whey-chocolate-1kg",          image: "/products/ep-true-whey-chocolate-1kg.png",     name: "Energie Pro True Whey — Chocolate — 1 kg",    price: "Rs. 1,599" },
-  { slug: "ep-true-whey-chocolate-2kg",          image: "/products/ep-true-whey-chocolate-2kg.png",     name: "Energie Pro True Whey — Chocolate — 2 kg",    price: "Rs. 2,799" },
-  { slug: "ep-true-whey-kulfi-1kg",              image: "/products/ep-true-whey-kulfi-1kg.png",         name: "Energie Pro True Whey — Kulfi — 1 kg",        price: "Rs. 1,599" },
-  { slug: "ep-true-whey-kulfi-2kg",              image: "/products/ep-true-whey-kulfi-2kg.png",         name: "True Whey — Kulfi — 2 kg",                    price: "Rs. 2,799" },
-  { slug: "ep-whey-advance-chocolate-1kg",       image: "/products/ep-whey-advance-chocolate-1kg.png",  name: "Energie Pro Whey Advance — Chocolate — 1 kg", price: "Rs. 1,499" },
-  { slug: "ep-whey-advance-chocolate-2kg",       image: "/products/ep-whey-advance-chocolate-2kg.png",  name: "Energie Pro Whey Advance — Chocolate — 2 kg", price: "Rs. 2,499" },
-  { slug: "ep-whey-advance-cafe-mocha-2kg",      image: "/products/ep-whey-advance-cafe-mocha-2kg.png", name: "Energie Pro Whey Advance — Café Mocha — 2 kg",price: "Rs. 2,499" },
-  { slug: "ep-whey-isolate-rich-chocolate-2kg",  image: "/products/ep-whey-isolate-rich-chocolate-2kg.png", name: "Whey Isolate — Rich Chocolate — 2 kg",   price: "Rs. 3,299" },
-  { slug: "ep-l-arginine-blueberry",             image: "/products/ep-l-arginine-blueberry.png",        name: "L-Arginine — Blueberry Flavour",              price: "Rs. 799" },
-  { slug: "ep-l-glutamine-unflavoured",          image: "/products/ep-l-glutamine-unflavoured.png",     name: "L-Glutamine — Unflavoured",                   price: "Rs. 899" },
+  { slug: "ep-creatine-monohydrate-unflavoured", image: "/products/ep-creatine-mono-v2.png",        name: "Creatine Monohydrate — Unflavoured",           price: "Rs. 765" },
+  { slug: "ep-eaa-blueberry",                    image: "/products/ep-eaa-blueberry.png",               name: "EAA — Blueberry Flavour",                     price: "Rs. 2,805" },
+  { slug: "ep-gainer-chocolate-1kg",             image: "/products/ep-gainer-chocolate-1kg.png",        name: "Energie Pro Gainer — Chocolate — 1 kg",       price: "Rs. 3,295" },
+  { slug: "ep-gainer-chocolate-3kg",             image: "/products/ep-gainer-chocolate-3kg.png",        name: "Energie Pro Gainer — Chocolate — 3 kg",       price: "Rs. 7,999" },
+  { slug: "ep-gainer-kulfi-1kg",                 image: "/products/ep-gainer-kulfi-1kg.png",            name: "Energie Pro Gainer — Kulfi — 1 kg",           price: "Rs. 3,765" },
+  { slug: "ep-gainer-kulfi-3kg",                 image: "/products/ep-gainer-kulfi-3kg.png",            name: "Energie Pro Gainer — Kulfi — 3 kg",           price: "Rs. 7,999" },
+  { slug: "ep-true-whey-chocolate-1kg",          image: "/products/ep-true-whey-chocolate-1kg.png",     name: "Energie Pro True Whey — Chocolate — 1 kg",    price: "Rs. 5,400" },
+  { slug: "ep-true-whey-chocolate-2kg",          image: "/products/ep-true-whey-chocolate-2kg.png",     name: "Energie Pro True Whey — Chocolate — 2 kg",    price: "Rs. 7,118" },
+  { slug: "ep-true-whey-kulfi-1kg",              image: "/products/ep-true-whey-kulfi-1kg.png",         name: "Energie Pro True Whey — Kulfi — 1 kg",        price: "Rs. 5,400" },
+  { slug: "ep-true-whey-kulfi-2kg",              image: "/products/ep-true-whey-kulfi-2kg.png",         name: "True Whey — Kulfi — 2 kg",                    price: "Rs. 10,950" },
+  { slug: "ep-whey-advance-chocolate-1kg",       image: "/products/ep-whey-advance-chocolate-1kg.png",  name: "Energie Pro Whey Advance — Chocolate — 1 kg", price: "Rs. 6,300" },
+  { slug: "ep-whey-advance-chocolate-2kg",       image: "/products/ep-whey-advance-chocolate-2kg.png",  name: "Energie Pro Whey Advance — Chocolate — 2 kg", price: "Rs. 12,750" },
+  { slug: "ep-whey-advance-cafe-mocha-2kg",      image: "/products/ep-whey-advance-cafe-mocha-2kg.png", name: "Energie Pro Whey Advance — Café Mocha — 2 kg",price: "Rs. 12,750" },
+  { slug: "ep-whey-isolate-rich-chocolate-2kg",  image: "/products/ep-whey-isolate-rich-chocolate-2kg.png", name: "Whey Isolate — Rich Chocolate — 2 kg",   price: "Rs. 10,677" },
+  { slug: "ep-l-arginine-blueberry",             image: "/products/ep-l-arginine-blueberry.png",        name: "L-Arginine — Blueberry Flavour",              price: "Rs. 1,779" },
+  { slug: "ep-l-glutamine-unflavoured",          image: "/products/ep-l-glutamine-unflavoured.png",     name: "L-Glutamine — Unflavoured",                   price: "Rs. 1,601" },
 ];
 
 const accentColor = "#5A8AA8";
