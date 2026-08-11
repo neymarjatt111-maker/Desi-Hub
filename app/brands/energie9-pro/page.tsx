@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CheckCircle } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Energie9 Pro — Performance & Recovery Nutrition | Desi Hub",
@@ -17,6 +18,25 @@ const allBrands = [
   { name: "Riv9", slug: "riv9" },
   { name: "Rootin", slug: "rootin" },
   { name: "Sages & Seas", slug: "sages-seas" },
+];
+
+const epProducts = [
+  { slug: "ep-creatine-monohydrate-unflavoured", image: "/products/ep-creatine-unflavoured.png",        name: "Creatine Monohydrate — Unflavoured",           price: "Rs. 799" },
+  { slug: "ep-eaa-blueberry",                    image: "/products/ep-eaa-blueberry.png",               name: "EAA — Blueberry Flavour",                     price: "Rs. 1,299" },
+  { slug: "ep-gainer-chocolate-1kg",             image: "/products/ep-gainer-chocolate-1kg.png",        name: "Energie Pro Gainer — Chocolate — 1 kg",       price: "Rs. 1,299" },
+  { slug: "ep-gainer-chocolate-3kg",             image: "/products/ep-gainer-chocolate-3kg.png",        name: "Energie Pro Gainer — Chocolate — 3 kg",       price: "Rs. 2,999" },
+  { slug: "ep-gainer-kulfi-1kg",                 image: "/products/ep-gainer-kulfi-1kg.png",            name: "Energie Pro Gainer — Kulfi — 1 kg",           price: "Rs. 1,299" },
+  { slug: "ep-gainer-kulfi-3kg",                 image: "/products/ep-gainer-kulfi-3kg.png",            name: "Energie Pro Gainer — Kulfi — 3 kg",           price: "Rs. 2,999" },
+  { slug: "ep-true-whey-chocolate-1kg",          image: "/products/ep-true-whey-chocolate-1kg.png",     name: "Energie Pro True Whey — Chocolate — 1 kg",    price: "Rs. 1,599" },
+  { slug: "ep-true-whey-chocolate-2kg",          image: "/products/ep-true-whey-chocolate-2kg.png",     name: "Energie Pro True Whey — Chocolate — 2 kg",    price: "Rs. 2,799" },
+  { slug: "ep-true-whey-kulfi-1kg",              image: "/products/ep-true-whey-kulfi-1kg.png",         name: "Energie Pro True Whey — Kulfi — 1 kg",        price: "Rs. 1,599" },
+  { slug: "ep-true-whey-kulfi-2kg",              image: "/products/ep-true-whey-kulfi-2kg.png",         name: "True Whey — Kulfi — 2 kg",                    price: "Rs. 2,799" },
+  { slug: "ep-whey-advance-chocolate-1kg",       image: "/products/ep-whey-advance-chocolate-1kg.png",  name: "Energie Pro Whey Advance — Chocolate — 1 kg", price: "Rs. 1,499" },
+  { slug: "ep-whey-advance-chocolate-2kg",       image: "/products/ep-whey-advance-chocolate-2kg.png",  name: "Energie Pro Whey Advance — Chocolate — 2 kg", price: "Rs. 2,499" },
+  { slug: "ep-whey-advance-cafe-mocha-2kg",      image: "/products/ep-whey-advance-cafe-mocha-2kg.png", name: "Energie Pro Whey Advance — Café Mocha — 2 kg",price: "Rs. 2,499" },
+  { slug: "ep-whey-isolate-rich-chocolate-2kg",  image: "/products/ep-whey-isolate-rich-chocolate-2kg.png", name: "Whey Isolate — Rich Chocolate — 2 kg",   price: "Rs. 3,299" },
+  { slug: "ep-l-arginine-blueberry",             image: "/products/ep-l-arginine-blueberry.png",        name: "L-Arginine — Blueberry Flavour",              price: "Rs. 799" },
+  { slug: "ep-l-glutamine-unflavoured",          image: "/products/ep-l-glutamine-unflavoured.png",     name: "L-Glutamine — Unflavoured",                   price: "Rs. 899" },
 ];
 
 const accentColor = "#5A8AA8";
@@ -137,13 +157,23 @@ export default function Energie9ProPage() {
                   );
                 })}
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-5 min-h-[280px]" />
-              <div className="flex flex-col items-center justify-center py-20 text-center">
-                <div className="w-16 h-16 rounded-2xl flex items-center justify-center mb-4" style={{ background: `${accentColor}18` }}>
-                  <CheckCircle size={28} style={{ color: accentColor }} />
-                </div>
-                <p className="text-[#1A3A2A] font-semibold text-lg mb-1">Products Coming Soon</p>
-                <p className="text-[#6A6A6A] text-sm max-w-xs">Our full Energie9 Pro range will be listed here shortly. Check back soon.</p>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-5">
+                {epProducts.map((p) => (
+                  <Link
+                    key={p.slug}
+                    href={`/products/${p.slug}`}
+                    className="bg-white rounded-2xl border border-[#E8E4DC] overflow-hidden group hover:shadow-md transition-shadow"
+                  >
+                    <div className="relative aspect-square bg-white p-4">
+                      <Image src={p.image} alt={p.name} fill className="object-contain p-2" />
+                    </div>
+                    <div className="px-4 py-3 border-t border-[#E8E4DC]">
+                      <p className="text-xs text-[#6A6A6A] mb-1">Energie9 Pro</p>
+                      <p className="text-sm font-semibold text-[#1A3A2A] leading-snug">{p.name}</p>
+                      <p className="text-sm font-bold mt-1" style={{ color: accentColor }}>{p.price}</p>
+                    </div>
+                  </Link>
+                ))}
               </div>
             </div>
           </div>
