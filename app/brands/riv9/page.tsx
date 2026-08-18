@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CheckCircle } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Riv9 — Advanced Detox & Immune Wellness | Desi Hub",
@@ -20,6 +21,16 @@ const allBrands = [
 ];
 
 const accentColor = "#8A5AA8";
+
+const brandProducts = [
+  // brand: "RJUV9"
+  { slug: "rv9-rjuv9-coughar-syrup-100ml", image: "/products/rv9-rjuv9-coughar-syrup-100ml.jpg", name: "Rjuv9 Coughar Syrup 100ml", price: "Rs. 120" },
+  { slug: "rv9-rjuv9-liv-fit-syrup-200ml", image: "/products/rv9-rjuv9-liv-fit-syrup-200ml.jpg", name: "Rjuv9 Liv Fit Syrup 200ml", price: "Rs. 187" },
+  { slug: "rv9-rjuv9-finesse-indian-tea-250gm", image: "/products/rv9-rjuv9-finesse-indian-tea-250gm.jpg", name: "Rjuv9 Finesse Indian Tea 250gm", price: "Rs. 225" },
+  { slug: "rv9-git14-digestive-drops-15ml", image: "/products/rv9-git14-digestive-drops-15ml.jpg", name: "GIT14 Digestive Drops 15ml", price: "Rs. 999" },
+  { slug: "rv9-body-bar-70gm", image: "/products/rv9-body-bar-70gm.jpg", name: "Body Bar 70gm", price: "Rs. 233" },
+  { slug: "rv9-rjuv9-nuva-juice-500ml", image: "/products/rv9-rjuv9-nuva-juice-500ml.jpg", name: "RJUV9  Nuva Juice 500ml", price: "Rs. 1,499" },
+];
 const SLUG = "riv9";
 
 export default function Riv9Page() {
@@ -137,13 +148,23 @@ export default function Riv9Page() {
                   );
                 })}
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-5 min-h-[280px]" />
-              <div className="flex flex-col items-center justify-center py-20 text-center">
-                <div className="w-16 h-16 rounded-2xl flex items-center justify-center mb-4" style={{ background: `${accentColor}18` }}>
-                  <CheckCircle size={28} style={{ color: accentColor }} />
-                </div>
-                <p className="text-[#1A3A2A] font-semibold text-lg mb-1">Products Coming Soon</p>
-                <p className="text-[#6A6A6A] text-sm max-w-xs">Our full Riv9 range will be listed here shortly. Check back soon.</p>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-5">
+                {brandProducts.map((p) => (
+                  <Link
+                    key={p.slug}
+                    href={`/products/${p.slug}`}
+                    className="bg-white rounded-2xl border border-[#E8E4DC] overflow-hidden group hover:shadow-md transition-shadow"
+                  >
+                    <div className="relative aspect-square bg-white p-4">
+                      <Image src={p.image} alt={p.name} fill className="object-contain p-2" />
+                    </div>
+                    <div className="px-4 py-3 border-t border-[#E8E4DC]">
+                      <p className="text-xs text-[#6A6A6A] mb-1">RJUV9</p>
+                      <p className="text-sm font-semibold text-[#1A3A2A] leading-snug">{p.name}</p>
+                      <p className="text-sm font-bold mt-1" style={{ color: accentColor }}>{p.price}</p>
+                    </div>
+                  </Link>
+                ))}
               </div>
             </div>
           </div>

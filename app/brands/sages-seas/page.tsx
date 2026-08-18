@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CheckCircle } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Sages & Seas — Premium Botanical Wellness | Desi Hub",
@@ -20,6 +21,41 @@ const allBrands = [
 ];
 
 const accentColor = "#9A7AB8";
+
+const brandProducts = [
+  // brand: "Sages & Seas"
+  { slug: "ss-sages-and-seas-tulsi-p5-30ml", image: "/products/ss-sages-and-seas-tulsi-p5-30ml.png", name: "Sages and Seas Tulsi P5++ 30ml", price: "Rs. 249" },
+  { slug: "ss-sages-and-seas-gluco-balance-60-capsules", image: "/products/ss-sages-and-seas-gluco-balance-60-capsules.png", name: "Sages and Seas Gluco Balance 60 Capsules", price: "Rs. 749" },
+  { slug: "ss-sages-and-seas-nasal-drops-15ml", image: "/products/ss-sages-and-seas-nasal-drops-15ml.jpg", name: "Sages and Seas Nasal Drops 15ml", price: "Rs. 655" },
+  { slug: "ss-sages-and-seas-super-colon-cleanser-30-tablets", image: "/products/ss-sages-and-seas-super-colon-cleanser-30-tablets.jpg", name: "Sages and Seas Super Colon Cleanser - 30 Tablets", price: "Rs. 800" },
+  { slug: "ss-sages-and-seas-4well-alkaline-drops-30ml", image: "/products/ss-sages-and-seas-4well-alkaline-drops-30ml.jpg", name: "Sages and Seas 4well Alkaline Drops 30ml", price: "Rs. 1,299" },
+  { slug: "ss-sages-and-seas-noni-gold-with-giloy-and-amalaki-syrup-1-litre", image: "/products/ss-sages-and-seas-noni-gold-with-giloy-and-amalaki-syrup-1-litre.jpg", name: "Sages and Seas Noni Gold with Giloy and Amalaki Syrup 1 Litre", price: "Rs. 1,266" },
+  { slug: "ss-sages-and-seas-piles-ointment-15g", image: "/products/ss-sages-and-seas-piles-ointment-15g.jpg", name: "Sages and  Seas Piles Ointment 15g", price: "Rs. 374" },
+  { slug: "ss-sages-seas-aloevera-gold-with-orange-juice-1-litre", image: "/products/ss-sages-seas-aloevera-gold-with-orange-juice-1-litre.png", name: "Sages & Seas Aloevera Gold with Orange Juice 1 Litre", price: "Rs. 562" },
+  { slug: "ss-sages-and-seas-aloe-vera-gold-with-berries-syrup-1-litre", image: "/products/ss-sages-and-seas-aloe-vera-gold-with-berries-syrup-1-litre.jpg", name: "Sages and Seas Aloe Vera Gold with Berries Syrup 1 Litre", price: "Rs. 1,266" },
+  { slug: "ss-sages-and-seas-triphala-gold-with-aloe-vera-juice-1-litre", image: "/products/ss-sages-and-seas-triphala-gold-with-aloe-vera-juice-1-litre.jpg", name: "Sages and  Seas Triphala Gold with Aloe Vera Juice 1 Litre", price: "Rs. 1,499" },
+  { slug: "ss-sages-and-seas-lipo-balance-tablets", image: "/products/ss-sages-and-seas-lipo-balance-tablets.jpg", name: "Sages and  Seas LIPO Balance Tablets", price: "Rs. 1,199" },
+  { slug: "ss-sages-and-seas-cough-syrup", image: "/products/ss-sages-and-seas-cough-syrup.jpg", name: "Sages and Seas Cough Syrup", price: "Rs. 468" },
+  { slug: "ss-sages-and-seas-thyro-tablets", image: "/products/ss-sages-and-seas-thyro-tablets.jpg", name: "Sages and Seas Thyro Tablets", price: "Rs. 749" },
+  { slug: "ss-sages-and-seas-pros-sanjeevani-tablets", image: "/products/ss-sages-and-seas-pros-sanjeevani-tablets.jpg", name: "Sages and Seas Pros Sanjeevani Tablets", price: "Rs. 859" },
+  { slug: "ss-sages-and-seas-calbhas-tablets", image: "/products/ss-sages-and-seas-calbhas-tablets.jpg", name: "Sages and Seas Calbhas Tablets", price: "Rs. 655" },
+  { slug: "ss-sages-and-seas-swaas-sanjeevani-syrup", image: "/products/ss-sages-and-seas-swaas-sanjeevani-syrup.jpg", name: "Sages and Seas Swaas Sanjeevani Syrup", price: "Rs. 655" },
+  { slug: "ss-sages-and-seas-shilajeet-capsule", image: "/products/ss-sages-and-seas-shilajeet-capsule.jpg", name: "Sages and Seas Shilajeet Capsule", price: "Rs. 1,406" },
+  { slug: "ss-sages-and-seas-sarv-sanjeevani-syrup", image: "/products/ss-sages-and-seas-sarv-sanjeevani-syrup.jpg", name: "Sages and Seas Sarv sanjeevani syrup", price: "Rs. 562" },
+  { slug: "ss-sages-and-seas-naari-sanjeevani-syrup", image: "/products/ss-sages-and-seas-naari-sanjeevani-syrup.jpg", name: "Sages and Seas Naari sanjeevani syrup", price: "Rs. 499" },
+  { slug: "ss-sages-and-seas-rakt-shodhak-syrup", image: "/products/ss-sages-and-seas-rakt-shodhak-syrup.jpg", name: "Sages and Seas Rakt Shodhak Syrup", price: "Rs. 413" },
+  { slug: "ss-sages-and-seas-stone-flush-syrup", image: "/products/ss-sages-and-seas-stone-flush-syrup.jpg", name: "Sages and Seas Stone Flush Syrup", price: "Rs. 499" },
+  { slug: "ss-sages-and-seas-liver-sanjeevani-syrup", image: "/products/ss-sages-and-seas-liver-sanjeevani-syrup.jpg", name: "Sages and Seas Liver Sanjeevani Syrup", price: "Rs. 499" },
+  { slug: "ss-sages-and-seas-haemogrow-syrup", image: "/products/ss-sages-and-seas-haemogrow-syrup.jpg", name: "Sages and Seas Haemogrow Syrup", price: "Rs. 440" },
+  { slug: "ss-sages-and-seas-naari-sanjeevani-tablets", image: "/products/ss-sages-and-seas-naari-sanjeevani-tablets.jpg", name: "Sages and Seas Naari Sanjeevani Tablets", price: "Rs. 540" },
+  { slug: "ss-sages-and-seas-lbp-balance-tablets", image: "/products/ss-sages-and-seas-lbp-balance-tablets.jpg", name: "Sages and Seas LBP Balance Tablets", price: "Rs. 1,266" },
+  { slug: "ss-sages-and-seas-hbp-balance-tablets", image: "/products/ss-sages-and-seas-hbp-balance-tablets.jpg", name: "Sages and Seas HBP Balance Tablets", price: "Rs. 937" },
+  { slug: "ss-sages-and-seas-consti-kill-tablets", image: "/products/ss-sages-and-seas-consti-kill-tablets.jpg", name: "Sages and Seas Consti Kill Tablets", price: "Rs. 506" },
+  { slug: "ss-sages-and-seas-pile-o-tab", image: "/products/ss-sages-and-seas-pile-o-tab.jpg", name: "Sages and Seas Pile-O-Tab", price: "Rs. 599" },
+  { slug: "ss-sages-and-seas-karela-jamun-juice", image: "/products/ss-sages-and-seas-karela-jamun-juice.jpg", name: "Sages and  Seas  Karela Jamun Juice", price: "Rs. 799" },
+  { slug: "ss-sages-and-seas-giloy-5g", image: "/products/ss-sages-and-seas-giloy-5g.jpg", name: "Sages and  Seas Giloy 5G", price: "Rs. 749" },
+  { slug: "ss-sages-and-seas-d-care-tablets", image: "/products/ss-sages-and-seas-d-care-tablets.jpg", name: "Sages and Seas D Care Tablets", price: "Rs. 468" },
+];
 const SLUG = "sages-seas";
 
 export default function SagesSeasPage() {
@@ -137,13 +173,23 @@ export default function SagesSeasPage() {
                   );
                 })}
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-5 min-h-[280px]" />
-              <div className="flex flex-col items-center justify-center py-20 text-center">
-                <div className="w-16 h-16 rounded-2xl flex items-center justify-center mb-4" style={{ background: `${accentColor}18` }}>
-                  <CheckCircle size={28} style={{ color: accentColor }} />
-                </div>
-                <p className="text-[#1A3A2A] font-semibold text-lg mb-1">Products Coming Soon</p>
-                <p className="text-[#6A6A6A] text-sm max-w-xs">Our full Sages &amp; Seas range will be listed here shortly. Check back soon.</p>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-5">
+                {brandProducts.map((p) => (
+                  <Link
+                    key={p.slug}
+                    href={`/products/${p.slug}`}
+                    className="bg-white rounded-2xl border border-[#E8E4DC] overflow-hidden group hover:shadow-md transition-shadow"
+                  >
+                    <div className="relative aspect-square bg-white p-4">
+                      <Image src={p.image} alt={p.name} fill className="object-contain p-2" />
+                    </div>
+                    <div className="px-4 py-3 border-t border-[#E8E4DC]">
+                      <p className="text-xs text-[#6A6A6A] mb-1">Sages & Seas</p>
+                      <p className="text-sm font-semibold text-[#1A3A2A] leading-snug">{p.name}</p>
+                      <p className="text-sm font-bold mt-1" style={{ color: accentColor }}>{p.price}</p>
+                    </div>
+                  </Link>
+                ))}
               </div>
             </div>
           </div>

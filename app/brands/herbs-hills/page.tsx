@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CheckCircle } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Herbs & Hills — Ayurvedic Wellness & Natural Remedies | Desi Hub",
@@ -20,6 +21,64 @@ const allBrands = [
 ];
 
 const accentColor = "#D4A574";
+
+const brandProducts = [
+  // brand: "Herbs & Hills"
+  { slug: "hh-herbs-hills-coconut-hair-shampoo-300ml", image: "/products/hh-herbs-hills-coconut-hair-shampoo-300ml.jpg", name: "Herbs & Hills Coconut Hair Shampoo - 300ml", price: "Rs. 750" },
+  { slug: "hh-herbs-hills-organic-virgin-coconut-oil-300ml", image: "/products/hh-herbs-hills-organic-virgin-coconut-oil-300ml.jpg", name: "Herbs & Hills Organic Virgin Coconut Oil - 300ml", price: "Rs. 750" },
+  { slug: "hh-herbs-hills-coconut-hair-conditioner-300ml", image: "/products/hh-herbs-hills-coconut-hair-conditioner-300ml.jpg", name: "Herbs & Hills Coconut Hair Conditioner - 300ml", price: "Rs. 750" },
+  { slug: "hh-herbs-hills-organic-virgin-coconut-oil-20ml", image: "/products/hh-herbs-hills-organic-virgin-coconut-oil-20ml.jpg", name: "Herbs & Hills Organic Virgin Coconut Oil - 20ml", price: "Rs. 61" },
+  { slug: "hh-herbs-hills-coconut-hair-shampoo-100ml", image: "/products/hh-herbs-hills-coconut-hair-shampoo-100ml.jpg", name: "Herbs & Hills Coconut Hair Shampoo - 100ml", price: "Rs. 222" },
+  { slug: "hh-herbs-hills-coconut-hair-conditioner-100ml", image: "/products/hh-herbs-hills-coconut-hair-conditioner-100ml.jpg", name: "Herbs & Hills Coconut Hair Conditioner - 100ml", price: "Rs. 290" },
+  { slug: "hh-herbs-hills-organic-virgin-coconut-oil-100ml", image: "/products/hh-herbs-hills-organic-virgin-coconut-oil-100ml.jpg", name: "Herbs & Hills Organic Virgin Coconut Oil - 100ml", price: "Rs. 222" },
+  { slug: "hh-herbs-hills-hand-body-lotion-50ml", image: "/products/hh-herbs-hills-hand-body-lotion-50ml.jpg", name: "Herbs & Hills - Hand & Body Lotion - 50ml", price: "Rs. 199" },
+  { slug: "hh-herbs-hills-clarifying-tea-tree-face-wash-50ml", image: "/products/hh-herbs-hills-clarifying-tea-tree-face-wash-50ml.jpg", name: "Herbs & Hills - Clarifying Tea Tree Face Wash - 50ml", price: "Rs. 150" },
+  { slug: "hh-herbs-hills-hair-guard-anti-hair-fall-shampoo-50ml", image: "/products/hh-herbs-hills-hair-guard-anti-hair-fall-shampoo-50ml.jpg", name: "Herbs & Hills - Hair Guard Anti-Hair Fall Shampoo -50ml", price: "Rs. 230" },
+  { slug: "hh-herbs-hills-daily-moisturizer-50g", image: "/products/hh-herbs-hills-daily-moisturizer-50g.jpg", name: "Herbs & Hills - Daily Moisturizer 50g", price: "Rs. 199" },
+  { slug: "hh-herbs-hills-glutathione-complexion-face-wash-50ml", image: "/products/hh-herbs-hills-glutathione-complexion-face-wash-50ml.jpg", name: "Herbs & Hills - Glutathione Complexion Face Wash - 50ml", price: "Rs. 199" },
+  { slug: "hh-herbs-hills-charcoal-face-wash-50ml", image: "/products/hh-herbs-hills-charcoal-face-wash-50ml.jpg", name: "Herbs & Hills - Charcoal Face Wash  - 50ml", price: "Rs. 149" },
+  { slug: "hh-miniature-packaging-deep-cleansing-moisturising-shampoo-20ml", image: "/products/hh-miniature-packaging-deep-cleansing-moisturising-shampoo-20ml.jpg", name: "Miniature packaging - Deep Cleansing & Moisturising shampoo 20ml", price: "Rs. 61" },
+  { slug: "hh-miniature-packaging-charcoal-peel-off-facemask-20g", image: "/products/hh-miniature-packaging-charcoal-peel-off-facemask-20g.jpg", name: "Miniature packaging - Charcoal Peel Off Facemask 20g", price: "Rs. 99" },
+  { slug: "hh-miniature-packaging-charcoal-face-wash-20g", image: "/products/hh-miniature-packaging-charcoal-face-wash-20g.jpg", name: "Miniature packaging - Charcoal Face Wash 20g", price: "Rs. 80" },
+  { slug: "hh-miniature-packaging-blossome-day-cream-20g", image: "/products/hh-miniature-packaging-blossome-day-cream-20g.jpg", name: "Miniature packaging - Blossome Day Cream 20g", price: "Rs. 169" },
+  { slug: "hh-miniature-packaging-shaving-gel-20ml", image: "/products/hh-miniature-packaging-shaving-gel-20ml.jpg", name: "Miniature packaging - Shaving Gel 20ml", price: "Rs. 129" },
+  { slug: "hh-miniature-packaging-hand-body-lotion-20ml", image: "/products/hh-miniature-packaging-hand-body-lotion-20ml.jpg", name: "Miniature packaging - Hand & Body Lotion 20ml", price: "Rs. 89" },
+  { slug: "hh-miniature-packaging-glutathione-complexion-face-wash-20g", image: "/products/hh-miniature-packaging-glutathione-complexion-face-wash-20g.jpg", name: "Miniature packaging - Glutathione Complexion Face Wash 20g", price: "Rs. 115" },
+  { slug: "hh-miniature-packaging-daily-moisturizer-20g", image: "/products/hh-miniature-packaging-daily-moisturizer-20g.jpg", name: "Miniature packaging - Daily Moisturizer 20g", price: "Rs. 99" },
+  { slug: "hh-miniature-packaging-anti-acne-face-pack-20g", image: "/products/hh-miniature-packaging-anti-acne-face-pack-20g.jpg", name: "Miniature packaging - Anti Acne face pack 20g", price: "Rs. 129" },
+  { slug: "hh-miniature-packaging-after-shave-balm-20g", image: "/products/hh-miniature-packaging-after-shave-balm-20g.jpg", name: "Miniature packaging - After Shave Balm 20g", price: "Rs. 109" },
+  { slug: "hh-herbs-hills-6-steps-insta-glow-facial-kit", image: "/products/hh-herbs-hills-6-steps-insta-glow-facial-kit.jpg", name: "Herbs & Hills 6 Steps Insta Glow Facial Kit", price: "Rs. 2,499" },
+  { slug: "hh-herbs-hills-anti-acne-face-pack-100-gram", image: "/products/hh-herbs-hills-anti-acne-face-pack-100-gram.jpg", name: "Herbs & Hills Anti Acne face pack 100 gram", price: "Rs. 400" },
+  { slug: "hh-herbs-hills-hair-guard-anti-hair-fall-shampoo-225-ml", image: "/products/hh-herbs-hills-hair-guard-anti-hair-fall-shampoo-225-ml.jpg", name: "Herbs & Hills Hair Guard Anti-Hair Fall Shampoo 225 ml", price: "Rs. 533" },
+  { slug: "hh-herbs-hills-blossome-day-cream-50gm", image: "/products/hh-herbs-hills-blossome-day-cream-50gm.jpg", name: "Herbs & Hills Blossome Day Cream 50gm", price: "Rs. 575" },
+  { slug: "hh-herbs-hills-pain-relief-oil-100ml", image: "/products/hh-herbs-hills-pain-relief-oil-100ml.jpg", name: "Herbs & Hills Pain Relief Oil 100ml", price: "Rs. 805" },
+  { slug: "hh-herbs-hills-natural-hand-wash-300ml", image: "/products/hh-herbs-hills-natural-hand-wash-300ml.jpg", name: "Herbs & Hills Natural Hand Wash 300ml", price: "Rs. 460" },
+  { slug: "hh-herbs-hills-multani-mitti-body-cleanser-100gm", image: "/products/hh-herbs-hills-multani-mitti-body-cleanser-100gm.jpg", name: "Herbs & Hills Multani Mitti Body Cleanser 100gm", price: "Rs. 82" },
+  { slug: "hh-herbs-hills-honey-kesar-herbal-body-cleanser-100gm", image: "/products/hh-herbs-hills-honey-kesar-herbal-body-cleanser-100gm.jpg", name: "Herbs & Hills Honey Kesar Herbal Body Cleanser 100gm", price: "Rs. 82" },
+  { slug: "hh-herbs-hills-daily-care-hair-oil-200ml", image: "/products/hh-herbs-hills-daily-care-hair-oil-200ml.jpg", name: "Herbs & Hills Daily Care Hair Oil 200ml", price: "Rs. 510" },
+  { slug: "hh-herbs-hills-de-fall-premium-hair-care-oil-200ml", image: "/products/hh-herbs-hills-de-fall-premium-hair-care-oil-200ml.jpg", name: "Herbs & Hills De Fall Premium Hair Care Oil 200ml", price: "Rs. 1,035" },
+  { slug: "hh-herbs-hills-anti-septic-cream-100g", image: "/products/hh-herbs-hills-anti-septic-cream-100g.jpg", name: "Herbs & Hills Anti Septic Cream 100g", price: "Rs. 480" },
+  { slug: "hh-herbs-hills-anti-blemish-cream-100g", image: "/products/hh-herbs-hills-anti-blemish-cream-100g.jpg", name: "Herbs & Hills Anti Blemish Cream 100g", price: "Rs. 480" },
+  { slug: "hh-herbs-hills-anti-ageing-night-cream-50ml", image: "/products/hh-herbs-hills-anti-ageing-night-cream-50ml.jpg", name: "Herbs & Hills Anti Ageing Night Cream 50ml", price: "Rs. 440" },
+  { slug: "hh-herbs-hills-hydrating-under-eye-gel-50ml", image: "/products/hh-herbs-hills-hydrating-under-eye-gel-50ml.jpg", name: "Herbs & Hills Hydrating Under Eye Gel 50ml", price: "Rs. 415" },
+  { slug: "hh-herbs-hills-overnight-hair-repair-tonic-100ml", image: "/products/hh-herbs-hills-overnight-hair-repair-tonic-100ml.jpg", name: "Herbs & Hills Overnight Hair Repair Tonic 100ml", price: "Rs. 280" },
+  { slug: "hh-herbs-hills-all-plant-daily-repair-shampoo-100ml", image: "/products/hh-herbs-hills-all-plant-daily-repair-shampoo-100ml.jpg", name: "Herbs & Hills All Plant Daily Repair Shampoo 100ml", price: "Rs. 205" },
+  { slug: "hh-herbs-hills-all-plant-daily-repair-hair-conditioner-100ml", image: "/products/hh-herbs-hills-all-plant-daily-repair-hair-conditioner-100ml.jpg", name: "Herbs & Hills All Plant Daily Repair Hair Conditioner 100ml", price: "Rs. 260" },
+  { slug: "hh-herbs-hills-all-plant-daily-repair-hair-conditioner-250ml", image: "/products/hh-herbs-hills-all-plant-daily-repair-hair-conditioner-250ml.jpg", name: "Herbs & Hills All Plant Daily Repair Hair Conditioner 250ml", price: "Rs. 600" },
+  { slug: "hh-herbs-hills-de-fall-hair-oil-100ml", image: "/products/hh-herbs-hills-de-fall-hair-oil-100ml.jpg", name: "Herbs & Hills De Fall Hair Oil 100ml", price: "Rs. 427" },
+  { slug: "hh-herbs-hills-charcoal-face-wash", image: "/products/hh-herbs-hills-charcoal-face-wash.jpg", name: "Herbs & Hills Charcoal Face Wash", price: "Rs. 345" },
+  { slug: "hh-herbs-hills-all-plant-daily-repair-shampoo-250ml", image: "/products/hh-herbs-hills-all-plant-daily-repair-shampoo-250ml.jpg", name: "Herbs & Hills All Plant Daily Repair Shampoo 250ml", price: "Rs. 635" },
+  { slug: "hh-herbs-hills-clarifying-tea-tree-face-wash-100ml", image: "/products/hh-herbs-hills-clarifying-tea-tree-face-wash-100ml.jpg", name: "Herbs & Hills Clarifying Tea Tree Face Wash 100ml", price: "Rs. 265" },
+  { slug: "hh-herbs-hills-glutathione-complexion-face-wash-100-ml", image: "/products/hh-herbs-hills-glutathione-complexion-face-wash-100-ml.jpg", name: "Herbs & Hills Glutathione Complexion Face Wash 100 ml", price: "Rs. 480" },
+  { slug: "hh-herbs-hills-papaya-complexion-bar-100gm", image: "/products/hh-herbs-hills-papaya-complexion-bar-100gm.jpg", name: "Herbs & Hills Papaya Complexion Bar 100gm", price: "Rs. 185" },
+  { slug: "hh-herbs-hills-tea-tree-germ-protection-bar-100gm", image: "/products/hh-herbs-hills-tea-tree-germ-protection-bar-100gm.jpg", name: "Herbs & Hills Tea Tree Germ Protection Bar 100gm", price: "Rs. 220" },
+  { slug: "hh-herbs-hills-hand-body-lotion-250ml", image: "/products/hh-herbs-hills-hand-body-lotion-250ml.jpg", name: "Herbs & Hills Hand & Body Lotion 250ml", price: "Rs. 560" },
+  { slug: "hh-herbs-hills-charcoal-peel-off-facemask-100g", image: "/products/hh-herbs-hills-charcoal-peel-off-facemask-100g.jpg", name: "Herbs & HIlls Charcoal Peel Off Facemask 100g", price: "Rs. 480" },
+  { slug: "hh-herbs-hills-face-scrub-100g", image: "/products/hh-herbs-hills-face-scrub-100g.jpg", name: "Herbs & Hills Face Scrub 100g", price: "Rs. 480" },
+  { slug: "hh-herbs-hills-daily-moisturizer-100g", image: "/products/hh-herbs-hills-daily-moisturizer-100g.jpg", name: "Herbs & Hills Daily Moisturizer 100g", price: "Rs. 399" },
+  { slug: "hh-herbs-hills-after-shave-balm", image: "/products/hh-herbs-hills-after-shave-balm.jpg", name: "Herbs & Hills After Shave Balm", price: "Rs. 399" },
+  { slug: "hh-herbs-hills-deep-cleansing-moisturising-shampoo-150-ml", image: "/products/hh-herbs-hills-deep-cleansing-moisturising-shampoo-150-ml.jpg", name: "Herbs & Hills Deep Cleansing & Moisturising shampoo 150 ml", price: "Rs. 430" },
+];
 const SLUG = "herbs-hills";
 
 export default function HerbsHillsPage() {
@@ -137,13 +196,23 @@ export default function HerbsHillsPage() {
                   );
                 })}
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-5 min-h-[280px]" />
-              <div className="flex flex-col items-center justify-center py-20 text-center">
-                <div className="w-16 h-16 rounded-2xl flex items-center justify-center mb-4" style={{ background: `${accentColor}18` }}>
-                  <CheckCircle size={28} style={{ color: accentColor }} />
-                </div>
-                <p className="text-[#1A3A2A] font-semibold text-lg mb-1">Products Coming Soon</p>
-                <p className="text-[#6A6A6A] text-sm max-w-xs">Our full Herbs &amp; Hills range will be listed here shortly. Check back soon.</p>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-5">
+                {brandProducts.map((p) => (
+                  <Link
+                    key={p.slug}
+                    href={`/products/${p.slug}`}
+                    className="bg-white rounded-2xl border border-[#E8E4DC] overflow-hidden group hover:shadow-md transition-shadow"
+                  >
+                    <div className="relative aspect-square bg-white p-4">
+                      <Image src={p.image} alt={p.name} fill className="object-contain p-2" />
+                    </div>
+                    <div className="px-4 py-3 border-t border-[#E8E4DC]">
+                      <p className="text-xs text-[#6A6A6A] mb-1">Herbs & Hills</p>
+                      <p className="text-sm font-semibold text-[#1A3A2A] leading-snug">{p.name}</p>
+                      <p className="text-sm font-bold mt-1" style={{ color: accentColor }}>{p.price}</p>
+                    </div>
+                  </Link>
+                ))}
               </div>
             </div>
           </div>

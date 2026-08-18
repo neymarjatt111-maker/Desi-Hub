@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CheckCircle } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "DaRiv9 — Eco-Friendly Home & Cleaning Solutions | Desi Hub",
@@ -20,6 +21,21 @@ const allBrands = [
 ];
 
 const accentColor = "#7AB8C4";
+
+const brandProducts = [
+  // brand: "Darjuv9"
+  { slug: "drv9-darjuv9-antioxidant-juice-1000ml", image: "/products/drv9-darjuv9-antioxidant-juice-1000ml.jpg", name: "Darjuv9 Antioxidant Juice 1000ml", price: "Rs. 2,812" },
+  { slug: "drv9-darjuv9-toilet-cleaner-500ml", image: "/products/drv9-darjuv9-toilet-cleaner-500ml.jpg", name: "Darjuv9 Toilet Cleaner 500ml", price: "Rs. 196" },
+  { slug: "drv9-darjuv9-laundry-cleaner-500ml", image: "/products/drv9-darjuv9-laundry-cleaner-500ml.jpg", name: "Darjuv9 Laundry Cleaner 500ml", price: "Rs. 266" },
+  { slug: "drv9-darjuv9-floor-cleaner-200ml", image: "/products/drv9-darjuv9-floor-cleaner-200ml.jpg", name: "Darjuv9 Floor Cleaner 200ml", price: "Rs. 311" },
+  { slug: "drv9-darjuv9-utensils-cleaner-500ml", image: "/products/drv9-darjuv9-utensils-cleaner-500ml.jpg", name: "Darjuv9 Utensils Cleaner 500ml", price: "Rs. 196" },
+  { slug: "drv9-darjuv9-handwash-tablets-vanilla-flavour-3-sachet", image: "/products/drv9-darjuv9-handwash-tablets-vanilla-flavour-3-sachet.png", name: "Darjuv9 Handwash Tablets (Vanilla flavour) 3 sachet", price: "Rs. 444" },
+  { slug: "drv9-darjuv9-foaming-hand-wash-forever-glass-bottle", image: "/products/drv9-darjuv9-foaming-hand-wash-forever-glass-bottle.png", name: "Darjuv9 Foaming Hand Wash Forever Glass Bottle", price: "Rs. 355" },
+  { slug: "drv9-darjuv9-superlean-juice-1-ltr", image: "/products/drv9-darjuv9-superlean-juice-1-ltr.jpg", name: "Darjuv9 Superlean Juice 1 ltr", price: "Rs. 1,874" },
+  { slug: "drv9-darjuv9-ortho-prash-400gm", image: "/products/drv9-darjuv9-ortho-prash-400gm.jpg", name: "DARJUV9  Ortho Prash 400gm", price: "Rs. 1,874" },
+  { slug: "drv9-darjuv9-natureroot-gano-toothpaste-100gm", image: "/products/drv9-darjuv9-natureroot-gano-toothpaste-100gm.jpg", name: "DARJUV9  Natureroot Gano Toothpaste 100gm", price: "Rs. 299" },
+  { slug: "drv9-darjuv9-natureroot-aloe-toothpaste-100gm", image: "/products/drv9-darjuv9-natureroot-aloe-toothpaste-100gm.jpg", name: "DARJUV9  Natureroot Aloe Toothpaste 100gm", price: "Rs. 135" },
+];
 const SLUG = "dariv9";
 
 export default function DaRiv9Page() {
@@ -137,13 +153,23 @@ export default function DaRiv9Page() {
                   );
                 })}
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-5 min-h-[280px]" />
-              <div className="flex flex-col items-center justify-center py-20 text-center">
-                <div className="w-16 h-16 rounded-2xl flex items-center justify-center mb-4" style={{ background: `${accentColor}18` }}>
-                  <CheckCircle size={28} style={{ color: accentColor }} />
-                </div>
-                <p className="text-[#1A3A2A] font-semibold text-lg mb-1">Products Coming Soon</p>
-                <p className="text-[#6A6A6A] text-sm max-w-xs">Our full DaRiv9 range will be listed here shortly. Check back soon.</p>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-5">
+                {brandProducts.map((p) => (
+                  <Link
+                    key={p.slug}
+                    href={`/products/${p.slug}`}
+                    className="bg-white rounded-2xl border border-[#E8E4DC] overflow-hidden group hover:shadow-md transition-shadow"
+                  >
+                    <div className="relative aspect-square bg-white p-4">
+                      <Image src={p.image} alt={p.name} fill className="object-contain p-2" />
+                    </div>
+                    <div className="px-4 py-3 border-t border-[#E8E4DC]">
+                      <p className="text-xs text-[#6A6A6A] mb-1">Darjuv9</p>
+                      <p className="text-sm font-semibold text-[#1A3A2A] leading-snug">{p.name}</p>
+                      <p className="text-sm font-bold mt-1" style={{ color: accentColor }}>{p.price}</p>
+                    </div>
+                  </Link>
+                ))}
               </div>
             </div>
           </div>

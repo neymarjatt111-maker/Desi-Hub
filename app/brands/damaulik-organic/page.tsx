@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CheckCircle } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "DaMaulik Organic — Premium Organic Foods & Spices | Desi Hub",
@@ -20,6 +21,33 @@ const allBrands = [
 ];
 
 const accentColor = "#8FAF8A";
+
+const brandProducts = [
+  // brand: "DaMaulik Organic"
+  { slug: "dm-damaulik-turmeric-powder-100gm", image: "/products/dm-damaulik-turmeric-powder-100gm.jpeg", name: "DaMaulik Turmeric Powder 100gm", price: "Rs. 149" },
+  { slug: "dm-damaulik-red-chilli-powder-100gm", image: "/products/dm-damaulik-red-chilli-powder-100gm.jpeg", name: "DaMaulik Red Chilli Powder 100gm", price: "Rs. 149" },
+  { slug: "dm-damaulik-garam-masala-100gm", image: "/products/dm-damaulik-garam-masala-100gm.jpeg", name: "DaMaulik Garam Masala 100gm", price: "Rs. 210" },
+  { slug: "dm-damaulik-dhaniya-powder-100gm", image: "/products/dm-damaulik-dhaniya-powder-100gm.jpeg", name: "DaMaulik Dhaniya Powder 100gm", price: "Rs. 110" },
+  { slug: "dm-damaulik-organics-ctc-tea-100gm", image: "/products/dm-damaulik-organics-ctc-tea-100gm.jpeg", name: "DaMaulik Organics CTC Tea 100gm", price: "Rs. 349" },
+  { slug: "dm-damaulik-jeera-100gm", image: "/products/dm-damaulik-jeera-100gm.jpeg", name: "DaMaulik Jeera 100gm", price: "Rs. 299" },
+  { slug: "dm-damaulik-rajma-masala-100gm", image: "/products/dm-damaulik-rajma-masala-100gm.png", name: "DaMaulik Rajma Masala 100gm", price: "Rs. 179" },
+  { slug: "dm-damaulik-chicken-masala-100gm", image: "/products/dm-damaulik-chicken-masala-100gm.png", name: "DaMaulik Chicken Masala 100gm", price: "Rs. 149" },
+  { slug: "dm-damaulik-chaat-masala-100gm", image: "/products/dm-damaulik-chaat-masala-100gm.png", name: "DaMaulik Chaat Masala 100gm", price: "Rs. 99" },
+  { slug: "dm-damaulik-pav-bhaji-masala-100gm", image: "/products/dm-damaulik-pav-bhaji-masala-100gm.png", name: "DaMaulik Pav Bhaji Masala 100gm", price: "Rs. 169" },
+  { slug: "dm-damaulik-sabji-masala-100gm", image: "/products/dm-damaulik-sabji-masala-100gm.jpg", name: "DaMaulik Sabji Masala 100gm", price: "Rs. 169" },
+  { slug: "dm-damaulik-saunf-fennel-100gm", image: "/products/dm-damaulik-saunf-fennel-100gm.png", name: "DaMaulik Saunf (Fennel) 100gm", price: "Rs. 199" },
+  { slug: "dm-damaulik-cardamom-100gm", image: "/products/dm-damaulik-cardamom-100gm.jpg", name: "DaMaulik Cardamom 100gm", price: "Rs. 999" },
+  { slug: "dm-damaulik-ajwain-100gm", image: "/products/dm-damaulik-ajwain-100gm.png", name: "DaMaulik Ajwain 100gm", price: "Rs. 149" },
+  { slug: "dm-damaulik-fenugreek-seeds100gm", image: "/products/dm-damaulik-fenugreek-seeds100gm.png", name: "DaMaulik Fenugreek Seeds100gm", price: "Rs. 89" },
+  { slug: "dm-damaulik-clove-100gm", image: "/products/dm-damaulik-clove-100gm.png", name: "DaMaulik Clove 100gm", price: "Rs. 449" },
+  { slug: "dm-damaulik-black-pepper-100gm", image: "/products/dm-damaulik-black-pepper-100gm.png", name: "DaMaulik Black Pepper 100gm", price: "Rs. 249" },
+  { slug: "dm-damaulik-organics-ctc-tea-200gm", image: "/products/dm-damaulik-organics-ctc-tea-200gm.png", name: "DaMaulik Organics CTC Tea 200gm", price: "Rs. 650" },
+  { slug: "dm-damaulik-jeera-200gm", image: "/products/dm-damaulik-jeera-200gm.png", name: "DaMaulik Jeera 200gm", price: "Rs. 499" },
+  { slug: "dm-damaulik-garam-masala-200gm", image: "/products/dm-damaulik-garam-masala-200gm.png", name: "DaMaulik Garam Masala 200gm", price: "Rs. 399" },
+  { slug: "dm-damaulik-dhaniya-powder-200gm", image: "/products/dm-damaulik-dhaniya-powder-200gm.png", name: "DaMaulik Dhaniya Powder 200gm", price: "Rs. 199" },
+  { slug: "dm-damaulik-turmeric-powder-200gm", image: "/products/dm-damaulik-turmeric-powder-200gm.png", name: "DaMaulik Turmeric Powder 200gm", price: "Rs. 249" },
+  { slug: "dm-damaulik-wild-forest-honey-650gm", image: "/products/dm-damaulik-wild-forest-honey-650gm.png", name: "DaMaulik Wild Forest Honey  650gm", price: "Rs. 999" },
+];
 const SLUG = "damaulik-organic";
 
 export default function DaMaulikOrganicPage() {
@@ -139,13 +167,23 @@ export default function DaMaulikOrganicPage() {
                   );
                 })}
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-5 min-h-[280px]" />
-              <div className="flex flex-col items-center justify-center py-20 text-center">
-                <div className="w-16 h-16 rounded-2xl flex items-center justify-center mb-4" style={{ background: `${accentColor}18` }}>
-                  <CheckCircle size={28} style={{ color: accentColor }} />
-                </div>
-                <p className="text-[#1A3A2A] font-semibold text-lg mb-1">Products Coming Soon</p>
-                <p className="text-[#6A6A6A] text-sm max-w-xs">Our full DaMaulik Organic range will be listed here shortly. Check back soon.</p>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-5">
+                {brandProducts.map((p) => (
+                  <Link
+                    key={p.slug}
+                    href={`/products/${p.slug}`}
+                    className="bg-white rounded-2xl border border-[#E8E4DC] overflow-hidden group hover:shadow-md transition-shadow"
+                  >
+                    <div className="relative aspect-square bg-white p-4">
+                      <Image src={p.image} alt={p.name} fill className="object-contain p-2" />
+                    </div>
+                    <div className="px-4 py-3 border-t border-[#E8E4DC]">
+                      <p className="text-xs text-[#6A6A6A] mb-1">DaMaulik Organic</p>
+                      <p className="text-sm font-semibold text-[#1A3A2A] leading-snug">{p.name}</p>
+                      <p className="text-sm font-bold mt-1" style={{ color: accentColor }}>{p.price}</p>
+                    </div>
+                  </Link>
+                ))}
               </div>
             </div>
           </div>

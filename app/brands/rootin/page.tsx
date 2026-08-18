@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CheckCircle } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Rootin — Digestive Wellness & Ayurvedic Nutrition | Desi Hub",
@@ -20,6 +21,27 @@ const allBrands = [
 ];
 
 const accentColor = "#C4845A";
+
+const brandProducts = [
+  // brand: "Rootin"
+  { slug: "rt-rootin-fiber-complex-mango-flavour-200g", image: "/products/rt-rootin-fiber-complex-mango-flavour-200g.jpg", name: "Rootin Fiber Complex - Mango Flavour 200g", price: "Rs. 3,000" },
+  { slug: "rt-rootin-instant-energy-formula-mango-flavour-100-gm", image: "/products/rt-rootin-instant-energy-formula-mango-flavour-100-gm.jpg", name: "Rootin instant energy formula - Mango Flavour 100 gm", price: "Rs. 1,100" },
+  { slug: "rt-rootin-instant-energy-formula-pineapple-flavour-100-gm", image: "/products/rt-rootin-instant-energy-formula-pineapple-flavour-100-gm.jpg", name: "Rootin instant energy formula - PineApple Flavour 100 gm", price: "Rs. 1,100" },
+  { slug: "rt-rootin-instant-energy-formula-cinnamon-flavour-100-gm", image: "/products/rt-rootin-instant-energy-formula-cinnamon-flavour-100-gm.jpg", name: "Rootin instant energy formula - Cinnamon Flavour 100 gm", price: "Rs. 1,100" },
+  { slug: "rt-rootin-instant-energy-formula-ginger-flavour-100-gm", image: "/products/rt-rootin-instant-energy-formula-ginger-flavour-100-gm.jpg", name: "Rootin instant energy formula - Ginger Flavour 100 gm", price: "Rs. 889" },
+  { slug: "rt-rootin-unflavoured-protein-250-gm", image: "/products/rt-rootin-unflavoured-protein-250-gm.jpg", name: "Rootin Unflavoured Protein 250 gm", price: "Rs. 2,300" },
+  { slug: "rt-rootin-nutritional-shake-mix-butter-scotch-flavour-500-gm", image: "/products/rt-rootin-nutritional-shake-mix-butter-scotch-flavour-500-gm.jpg", name: "Rootin Nutritional Shake Mix Butter Scotch Flavour 500 gm", price: "Rs. 2,300" },
+  { slug: "rt-rootin-nutritional-shake-mix-kulfi-flavour-500-gm", image: "/products/rt-rootin-nutritional-shake-mix-kulfi-flavour-500-gm.jpg", name: "Rootin Nutritional Shake Mix Kulfi Flavour 500 gm", price: "Rs. 2,300" },
+  { slug: "rt-rootin-nutritional-shake-mix-cookies-and-cream-flavour-500-gm", image: "/products/rt-rootin-nutritional-shake-mix-cookies-and-cream-flavour-500-gm.jpg", name: "Rootin Nutritional Shake Mix Cookies and Cream Flavour 500 gm", price: "Rs. 2,300" },
+  { slug: "rt-rootin-nutritional-shake-mix-cafe-mocha-flavour-500-gm", image: "/products/rt-rootin-nutritional-shake-mix-cafe-mocha-flavour-500-gm.jpg", name: "Rootin Nutritional Shake Mix Cafe Mocha Flavour 500 gm", price: "Rs. 1,779" },
+  { slug: "rt-rootin-nutritional-shake-mix-banana-ice-cream-flavour-500-gm", image: "/products/rt-rootin-nutritional-shake-mix-banana-ice-cream-flavour-500-gm.jpg", name: "Rootin Nutritional Shake Mix Banana ice cream Flavour 500 gm", price: "Rs. 2,300" },
+  { slug: "rt-rootin-nutritional-shake-mix-blueberry-and-nuts-flavour-500-gm", image: "/products/rt-rootin-nutritional-shake-mix-blueberry-and-nuts-flavour-500-gm.jpg", name: "Rootin Nutritional Shake Mix Blueberry and nuts Flavour 500 gm", price: "Rs. 1,779" },
+  { slug: "rt-rootin-nutritional-shake-mix-strawberry-flavour-500-gm", image: "/products/rt-rootin-nutritional-shake-mix-strawberry-flavour-500-gm.jpg", name: "Rootin Nutritional Shake Mix Strawberry Flavour 500 gm", price: "Rs. 1,779" },
+  { slug: "rt-rootin-nutritional-shake-mix-mango-flavour-500-gm", image: "/products/rt-rootin-nutritional-shake-mix-mango-flavour-500-gm.jpg", name: "Rootin Nutritional Shake Mix Mango Flavour 500 gm", price: "Rs. 1,779" },
+  { slug: "rt-rootin-all-greens-powder-250-gm-mint-flavour", image: "/products/rt-rootin-all-greens-powder-250-gm-mint-flavour.jpg", name: "Rootin All Greens Powder 250 gm (Mint Flavour)", price: "Rs. 3,000" },
+  { slug: "rt-rootin-nano-curcumin-latte-kulfi-flavour-500-gm", image: "/products/rt-rootin-nano-curcumin-latte-kulfi-flavour-500-gm.jpg", name: "Rootin Nano Curcumin Latte Kulfi Flavour 500 gm", price: "Rs. 2,199" },
+  { slug: "rt-rootin-nano-curcumin-latte-mango-flavour-500-gm", image: "/products/rt-rootin-nano-curcumin-latte-mango-flavour-500-gm.jpg", name: "Rootin Nano Curcumin Latte Mango Flavour 500 gm", price: "Rs. 2,199" },
+];
 const SLUG = "rootin";
 
 export default function RootinPage() {
@@ -137,13 +159,23 @@ export default function RootinPage() {
                   );
                 })}
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-5 min-h-[280px]" />
-              <div className="flex flex-col items-center justify-center py-20 text-center">
-                <div className="w-16 h-16 rounded-2xl flex items-center justify-center mb-4" style={{ background: `${accentColor}18` }}>
-                  <CheckCircle size={28} style={{ color: accentColor }} />
-                </div>
-                <p className="text-[#1A3A2A] font-semibold text-lg mb-1">Products Coming Soon</p>
-                <p className="text-[#6A6A6A] text-sm max-w-xs">Our full Rootin range will be listed here shortly. Check back soon.</p>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-5">
+                {brandProducts.map((p) => (
+                  <Link
+                    key={p.slug}
+                    href={`/products/${p.slug}`}
+                    className="bg-white rounded-2xl border border-[#E8E4DC] overflow-hidden group hover:shadow-md transition-shadow"
+                  >
+                    <div className="relative aspect-square bg-white p-4">
+                      <Image src={p.image} alt={p.name} fill className="object-contain p-2" />
+                    </div>
+                    <div className="px-4 py-3 border-t border-[#E8E4DC]">
+                      <p className="text-xs text-[#6A6A6A] mb-1">Rootin</p>
+                      <p className="text-sm font-semibold text-[#1A3A2A] leading-snug">{p.name}</p>
+                      <p className="text-sm font-bold mt-1" style={{ color: accentColor }}>{p.price}</p>
+                    </div>
+                  </Link>
+                ))}
               </div>
             </div>
           </div>

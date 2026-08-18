@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, CheckCircle } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "F-Armour — Immunity & Protection | Desi Hub",
@@ -20,6 +21,12 @@ const allBrands = [
 ];
 
 const accentColor = "#C45A5A";
+
+const brandProducts = [
+  // brand: "F-Armour"
+  { slug: "fa-f-armour-growth-promoter-100ml", image: "/products/fa-f-armour-growth-promoter-100ml.jpg", name: "F-Armour Growth Promoter 100ml", price: "Rs. 480" },
+  { slug: "fa-f-armour-activator-wetter-spreader-100ml", image: "/products/fa-f-armour-activator-wetter-spreader-100ml.jpg", name: "F-Armour Activator Wetter Spreader 100ml", price: "Rs. 214" },
+];
 const SLUG = "f-armour";
 
 export default function FArmourPage() {
@@ -137,13 +144,23 @@ export default function FArmourPage() {
                   );
                 })}
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-5 min-h-[280px]" />
-              <div className="flex flex-col items-center justify-center py-20 text-center">
-                <div className="w-16 h-16 rounded-2xl flex items-center justify-center mb-4" style={{ background: `${accentColor}18` }}>
-                  <CheckCircle size={28} style={{ color: accentColor }} />
-                </div>
-                <p className="text-[#1A3A2A] font-semibold text-lg mb-1">Products Coming Soon</p>
-                <p className="text-[#6A6A6A] text-sm max-w-xs">Our full F-Armour range will be listed here shortly. Check back soon.</p>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-5">
+                {brandProducts.map((p) => (
+                  <Link
+                    key={p.slug}
+                    href={`/products/${p.slug}`}
+                    className="bg-white rounded-2xl border border-[#E8E4DC] overflow-hidden group hover:shadow-md transition-shadow"
+                  >
+                    <div className="relative aspect-square bg-white p-4">
+                      <Image src={p.image} alt={p.name} fill className="object-contain p-2" />
+                    </div>
+                    <div className="px-4 py-3 border-t border-[#E8E4DC]">
+                      <p className="text-xs text-[#6A6A6A] mb-1">F-Armour</p>
+                      <p className="text-sm font-semibold text-[#1A3A2A] leading-snug">{p.name}</p>
+                      <p className="text-sm font-bold mt-1" style={{ color: accentColor }}>{p.price}</p>
+                    </div>
+                  </Link>
+                ))}
               </div>
             </div>
           </div>
